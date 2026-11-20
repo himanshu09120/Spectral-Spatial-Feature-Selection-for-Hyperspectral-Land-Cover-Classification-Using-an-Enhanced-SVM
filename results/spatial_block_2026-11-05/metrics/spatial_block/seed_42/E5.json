@@ -1,0 +1,225 @@
+{
+  "accuracy": 0.9602490421455939,
+  "macro_precision": 0.878759065057876,
+  "macro_recall": 0.9395402208629484,
+  "macro_f1": 0.9022675424308935,
+  "confusion_matrix": [
+    [
+      2138,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      14
+    ],
+    [
+      0,
+      444,
+      0,
+      1,
+      73,
+      0,
+      0,
+      71,
+      0
+    ],
+    [
+      0,
+      6,
+      605,
+      18,
+      9,
+      0,
+      0,
+      0,
+      5
+    ],
+    [
+      32,
+      64,
+      60,
+      7564,
+      286,
+      0,
+      0,
+      60,
+      134
+    ],
+    [
+      0,
+      0,
+      0,
+      6,
+      622,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      2138,
+      83,
+      5,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9294,
+      0,
+      0
+    ],
+    [
+      0,
+      19,
+      0,
+      2,
+      10,
+      0,
+      0,
+      820,
+      3
+    ],
+    [
+      0,
+      3,
+      1,
+      8,
+      4,
+      0,
+      0,
+      12,
+      435
+    ]
+  ],
+  "per_class": [
+    {
+      "class_id": 1,
+      "class_name": "Corn",
+      "precision": 0.9852534562211982,
+      "recall": 0.9916512059369202,
+      "f1": 0.9884419787332409,
+      "support": 2156
+    },
+    {
+      "class_id": 2,
+      "class_name": "Cotton",
+      "precision": 0.8283582089552238,
+      "recall": 0.7538200339558574,
+      "f1": 0.7893333333333333,
+      "support": 589
+    },
+    {
+      "class_id": 3,
+      "class_name": "Sesame",
+      "precision": 0.9084084084084084,
+      "recall": 0.9409020217729394,
+      "f1": 0.9243697478991597,
+      "support": 643
+    },
+    {
+      "class_id": 4,
+      "class_name": "Broad-leaf soybean",
+      "precision": 0.9947396107311941,
+      "recall": 0.922439024390244,
+      "f1": 0.9572260187294356,
+      "support": 8200
+    },
+    {
+      "class_id": 5,
+      "class_name": "Narrow-leaf soybean",
+      "precision": 0.6195219123505976,
+      "recall": 0.9873015873015873,
+      "f1": 0.7613219094247246,
+      "support": 630
+    },
+    {
+      "class_id": 6,
+      "class_name": "Rice",
+      "precision": 1.0,
+      "recall": 0.960035922766053,
+      "f1": 0.9796105383734249,
+      "support": 2227
+    },
+    {
+      "class_id": 7,
+      "class_name": "Water",
+      "precision": 0.9911485549749387,
+      "recall": 1.0,
+      "f1": 0.9955546033956403,
+      "support": 9294
+    },
+    {
+      "class_id": 8,
+      "class_name": "Roads and houses",
+      "precision": 0.845360824742268,
+      "recall": 0.9601873536299765,
+      "f1": 0.8991228070175439,
+      "support": 854
+    },
+    {
+      "class_id": 9,
+      "class_name": "Mixed weed",
+      "precision": 0.7360406091370558,
+      "recall": 0.9395248380129589,
+      "f1": 0.825426944971537,
+      "support": 463
+    }
+  ],
+  "protocol": "spatial_block",
+  "seed": 42,
+  "method": "E5",
+  "fingerprint": "40f3b63fdb3a186516d836633114ee125c51b68ad598ca7a5ab5cd9b8d4b05d6",
+  "split_digest": "02ccfc1ae1ffdee26180c68b986f7353726db8f2a64dc62450b2062ca85b48b5",
+  "feature_count": 18,
+  "preprocessing_seconds": 0.1832944000052521,
+  "search_seconds": 14.796093500001007,
+  "fit_seconds": 0.23817740000231424,
+  "prediction_seconds": 3.129077999998117,
+  "validation_macro_f1": 0.9365466947739295,
+  "selected_configuration": {
+    "protocol": "spatial_block",
+    "seed": 42,
+    "method": "E5",
+    "requested_count": 6,
+    "feature_count": 18,
+    "parameters": {
+      "C": 10.0,
+      "gamma": "scale"
+    },
+    "validation_macro_f1": 0.9365466947739295,
+    "fit_seconds": 0.23817740000231424
+  },
+  "selected_bands_zero_based": [
+    267,
+    147,
+    143,
+    139,
+    135,
+    1
+  ],
+  "training_counts": {
+    "1": 1000,
+    "2": 1000,
+    "3": 720,
+    "4": 1000,
+    "5": 1000,
+    "6": 1000,
+    "7": 1000,
+    "8": 1000,
+    "9": 1000
+  },
+  "majority_uses_uncapped_training_priors": false
+}

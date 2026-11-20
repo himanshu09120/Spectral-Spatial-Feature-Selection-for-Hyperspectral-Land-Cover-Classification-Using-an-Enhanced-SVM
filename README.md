@@ -2,11 +2,27 @@
 
 FRSS-SVM combines training-only Fisher ranking, correlation pruning, local measurement statistics and an RBF SVM for agricultural land-cover classification. This is a classical, CPU-only Pattern Recognition project; no GPU, PyTorch or TensorFlow is required. The combination is a project proposal, not a claim of new individual algorithms.
 
-**Current status (5 November 2026):** all five seeds × seven methods (35 evaluations, 155 candidate fits) completed on real WHU-Hi-LongKou data on a separate Windows device. The recorded completion run passed 22 tests and the independent prediction-based audit. The committed [evidence bundle](report/evidence/), [measured report](report/final_report.md), [PDF](output/pdf/final_report.pdf), and [presentation](report/presentation.pptx) preserve that work. This documentation update uses those saved results; it does not represent a new experiment on this Mac.
+**Spatial leakage correction (5 November 2026):** the default protocol now uses spatially separated 40 x 40 blocks with a square two-pixel buffer on each partition side. All 3 x 3 feature supports are checked for nonoverlap, including diagonals. New experiments and their comparison with the historical random-pixel results are stored separately in [`results/spatial_block_2026-11-05/`](results/spatial_block_2026-11-05/). See [the measured comparison and limitations](results/spatial_block_2026-11-05/comparison.md). The historical report, evidence, PDF and presentation below are preserved and describe the original random-pixel experiment; they are not the corrected spatial evaluation.
 
 Repository: [himanshu09120 / Spectral-Spatial-Feature-Selection-for-Hyperspectral-Land-Cover-Classification-Using-an-Enhanced-SVM](https://github.com/himanshu09120/Spectral-Spatial-Feature-Selection-for-Hyperspectral-Land-Cover-Classification-Using-an-Enhanced-SVM). Commit `8e01f2a` (5 November 2026) includes the completed results and reporting tools. Remote publication status is not inferred from the local checkout.
 
-## Recorded results
+## Completed spatial rerun
+
+All five original seeds and all seven methods completed: **35 evaluations, 155 candidate fits, 27 passing tests, and a passing independent prediction audit**. All nine classes are present in train, validation and test for every seed. Historical evidence files remain unchanged.
+
+| Method | Spatial accuracy (%) | Spatial macro-F1 (%) |
+|---|---:|---:|
+| E0 | 29.360 +/- 5.566 | 5.018 +/- 0.729 |
+| E1 | 95.832 +/- 1.686 | 87.553 +/- 1.828 |
+| E2 | 96.084 +/- 1.309 | 88.482 +/- 1.461 |
+| E3 | 97.438 +/- 1.156 | 91.588 +/- 2.433 |
+| E4 | 89.175 +/- 2.201 | 72.480 +/- 2.557 |
+| E5 | 96.189 +/- 1.144 | 87.695 +/- 3.042 |
+| E6 | 94.780 +/- 1.453 | 83.907 +/- 3.665 |
+
+Values are mean +/- sample SD over seeds 7, 19, 42, 73 and 101. FRSS-SVM macro-F1 decreased by 5.241 percentage points relative to the saved pixel results; MNF-SVM has the highest spatial mean macro-F1. These are descriptive comparisons on different test pixels, not causal estimates of leakage inflation. Same-scene spatial correlation, label-based coverage constraints and small held-out class counts remain limitations. See the [full comparison](results/spatial_block_2026-11-05/comparison.md) and [code review](results/spatial_block_2026-11-05/review.md).
+
+## Historical random-pixel results (preserved)
 
 Values are mean ± sample SD over seeds 7, 19, 42, 73 and 101, from [the saved results](report/evidence/summary.csv).
 
@@ -92,7 +108,9 @@ py -3.12 -m venv .venv
 
 ## Protocol and experiments
 
-The primary protocol is stratified random pixels with a 70/15/15 train/validation/test split and seeds 7, 19, 42, 73 and 101. A single capped subset of at most 1,000 training pixels per class is shared by E1–E6 and every candidate within a seed. Unused training-pool pixels do not move into validation or test. E0 uses the original training-pool priors so that class balancing does not turn the majority reference into an arbitrary tie.
+The primary protocol is now spatial blocks: 70/15/15 by block count, with seeds 7, 19, 42, 73 and 101. A deterministic sequence of block permutations accepts the first assignment with at least 20 labelled pixels of every class in every partition after buffering, up to 1,000 attempts. This is label-based coverage stratification fixed before model fitting, not score-based split selection. Failure raises an error; no classes or seeds are silently dropped. All splits and training-only MNF pairs are checked before any model is fitted.
+
+A single capped subset of at most 1,000 training pixels per class is shared by E1-E6 and every candidate within a seed. Unused training-pool pixels never move into validation or test. E0 uses original training-pool priors. Standardization, Fisher ranking, correlation pruning, PCA, MNF and component scaling are refitted solely on capped training rows for each seed. Historical `pixel` splitting remains explicitly available for reproduction; it is no longer the default.
 
 | ID | Representation | Classifier / candidates |
 |---|---|---|
@@ -110,11 +128,15 @@ Validation macro-F1 selects each method's feature count and hyperparameters. Tie
 
 MNF estimates noise with `(x_p-x_q)/sqrt(2)` from adjacent pixels **both in the capped training set**, divides by training standard deviations and regularizes the covariance. It solves `C_x v = λ C_n v`, orders descending total/noise variance and saves diagnostics and eligible pairs. A shortage of pairs raises a clear error. No PCA substitute or external/test pixels are used. Signal edges can inflate estimated noise, a limitation of this estimator.
 
-Random pixel neighbourhoods share scene measurements; this is transductive same-scene evaluation and can be optimistic. To request a separate geographical sensitivity protocol, add `"spatial_block"` to `protocols` before evaluation. Whole 40-pixel blocks are assigned independently, then eroded by a configured 2-pixel buffer. Missing-class partitions fail rather than silently changing seeds. This protocol approximates split fractions, is not strictly stratified, and may be infeasible for this single scene. The recorded real-data preflight found missing validation classes for seeds 7, 19 and 73; seeds 42 and 101 were feasible. No block models were trained and no replacement seeds were chosen. See the committed [protocol feasibility record](report/evidence/protocol_feasibility.json). `scripts/check_protocols.py` can reproduce the preflight without fitting classifiers.
+Random-pixel neighbourhoods can share measurements across partitions and produce optimistic same-scene results. The corrected protocol erodes each partition with a **square** structuring element; default cross-shaped erosion does not adequately describe diagonal 3 x 3 support. Two pixels per partition side are retained as a conservative buffer (one per side suffices for 3 x 3 support separation). Pairwise dilation checks verify the actual supports of the full train pool, validation and test sets.
+
+The original unconstrained preflight failed class coverage for three seeds and never trained spatial models. The new coverage-constrained design preserves all nine classes for all five seeds without changing seeds or shrinking blocks. Saved block IDs, accepted attempt numbers, class counts, exclusions, split indices and MNF pairs make it auditable. Test labels are used for split coverage as in stratification, then only final scoring; test scores never choose configurations. The method is a same-scene block evaluation, not independent-scene validation. Longer-range spatial autocorrelation can remain beyond the buffer, and coverage constraints condition on the label map. Exact fractions and class balance vary.
+
+The [new comparison](results/spatial_block_2026-11-05/comparison.md) reports actual rerun metrics and limitations. The [original feasibility record](report/evidence/protocol_feasibility.json) and all historical results remain unchanged. `scripts/check_protocols.py` checks the current configuration without fitting models.
 
 ## Configuration and resource control
 
-`config/config.json` controls file paths, seeds, protocols, caps, counts, hyperparameters, neighbourhood size, output path, model persistence, threads and map seeds. Relative paths resolve against the repository, not the caller's directory. `--config /path/custom.json` selects another configuration.
+`config/config.json` defaults to the separate `results/spatial_block_2026-11-05/` output directory and controls file paths, seeds, protocols, caps, counts, hyperparameters, neighbourhood size, output path, model persistence, threads and map seeds. Relative paths resolve against the repository, not the caller's directory. `--config /path/custom.json` selects another configuration.
 
 The default upper bound is 61 candidate fits per seed, 305 over five seeds, before infeasible-count skips. The completed run retained 31 candidates per seed, 155 in total, after strict band pruning. A CPU SVM search can still take substantial time. The dry run reports the upper fit budget. No wall-time limit or automatic GPU use is assumed. Reduce the predeclared grid/cap or use one seed for a development check before final evaluation; final course statistics require restoring five seeds. Do not change choices based on test scores.
 
@@ -141,7 +163,8 @@ report/evidence/                      committed metrics, selections, manifest an
 report/figures/                       committed report figures
 output/pdf/final_report.pdf           saved report PDF
 outputs/data_validation.json          actual data inspection; generated without training
-outputs/manifest.json                 run fingerprint, full config, versions and SHA256 hashes
+results/spatial_block_2026-11-05/      corrected spatial rerun; same artifact layout below
+outputs/manifest.json                 historical run fingerprint, full config, versions and SHA256 hashes
 outputs/logs/run.log                  append-only progress and errors
 outputs/metrics/<protocol>/seed_*/    split indices/counts, candidates, bands, MNF diagnostics, test metrics
 outputs/metrics/per_seed.csv          raw seed metrics
@@ -173,3 +196,12 @@ After a complete run, `python scripts/finalize_report.py` independently recomput
 `report/evidence/SHA256SUMS.json` records the original exported bytes. Its 99 text-file digests reflect Windows CRLF line endings; Git's LF checkout conversion changes those byte hashes. The eight figure digests are unaffected. This line-ending difference does not change the saved metric values. Preserve the experiment records when updating documentation.
 
 For a future PDF export, install `requirements-report.txt`, then run `python scripts/render_report.py`; this needs the Markdown report and committed figures, not the original training outputs. The target is `output/pdf/final_report.pdf`. The checked-in PDF and PowerPoint are saved exports; the 5 November documentation-only update does not regenerate them. The finalizer updates the slide outline, not the PowerPoint. All reported scientific values remain the saved five-seed measurements.
+
+## Auditing the corrected spatial run
+
+```powershell
+.venv/Scripts/python.exe scripts/audit_results.py --output results/spatial_block_2026-11-05
+.venv/Scripts/python.exe scripts/compare_spatial_results.py --output results/spatial_block_2026-11-05
+```
+
+The comparison script requires a complete, audited spatial run. It reads historical metrics without changing them and saves `comparison.md`, `comparison.csv`, class coverage and partition maps in the new directory. Do not run the historical report finalizer to publish these results: it targets the original pixel experiment. Changed source/configuration requires a new output directory; compatible completed runs resume without retraining.

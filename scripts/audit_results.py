@@ -11,7 +11,7 @@ from src.data_loader import load_scene
 from src.evaluation import classification_metrics, write_json
 from src.experiment import split_digest
 from src.main import experiment_fingerprint, file_hash, versions
-from src.preprocessing import assert_disjoint, make_split
+from src.preprocessing import assert_disjoint, assert_spatial_separation, make_split, spatial_partitions
 
 
 def audit(output=ROOT / "outputs"):
@@ -35,7 +35,21 @@ def audit(output=ROOT / "outputs"):
             for key in split:
                 np.testing.assert_array_equal(split[key], expected[key])
             assert_disjoint(split["train_pool"], split["validation"], split["test"])
+            if protocol == "spatial_block":
+                assert_spatial_separation(labels.shape,
+                    [split[k] for k in ("train_pool", "validation", "test")], config["spatial_window"])
+                _, spatial_audit = spatial_partitions(labels, config, seed)
+                assert json.loads((folder / "spatial_audit.json").read_text()) == spatial_audit
+                for key in ("train_pool", "validation", "test"):
+                    assert all(np.sum(labels.ravel()[split[key]] == c) >=
+                        config["spatial_block"].get("min_class_pixels", 1) for c in range(1, 10))
             assert np.isin(split["train"], split["train_pool"]).all()
+            with np.load(folder / "mnf_diagnostics.npz") as diagnostics:
+                pairs = diagnostics["noise_pairs"]
+                assert len(pairs) >= config["mnf"]["min_noise_pairs"]
+                assert np.isin(pairs, split["train"]).all()
+                coordinates = np.stack(np.unravel_index(pairs, labels.shape), axis=-1)
+                assert np.all(np.abs(coordinates[:, 0] - coordinates[:, 1]).sum(axis=1) == 1)
             for method in methods:
                 result = json.loads((folder / f"{method}.json").read_text())
                 assert result["fingerprint"] == manifest["fingerprint"]
@@ -56,6 +70,8 @@ def audit(output=ROOT / "outputs"):
               "completed_method_seed_results": len(checked), "candidate_fits": candidates,
               "checks": ["data and source fingerprint", "deterministic split reconstruction",
                          "disjoint partitions", "validation-only winning configuration",
+                         "spatial footprint separation and class coverage (spatial protocol)",
+                         "MNF neighbour pairs restricted to capped training rows",
                          "all test metrics independently recomputed", "per-class metrics and confusion counts"],
               "verified_results": checked}
     write_json(output / "audit.json", result)
@@ -64,4 +80,7 @@ def audit(output=ROOT / "outputs"):
 
 
 if __name__ == "__main__":
-    audit()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "outputs")
+    audit(parser.parse_args().output)

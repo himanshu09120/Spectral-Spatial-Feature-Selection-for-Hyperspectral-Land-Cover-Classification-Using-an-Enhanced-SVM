@@ -1,0 +1,225 @@
+{
+  "accuracy": 0.8739338707792966,
+  "macro_precision": 0.7187840809554863,
+  "macro_recall": 0.8017388842535765,
+  "macro_f1": 0.7353008820555074,
+  "confusion_matrix": [
+    [
+      5910,
+      0,
+      0,
+      1,
+      0,
+      65,
+      0,
+      7,
+      56
+    ],
+    [
+      4,
+      844,
+      9,
+      12,
+      320,
+      0,
+      0,
+      164,
+      33
+    ],
+    [
+      0,
+      41,
+      906,
+      110,
+      29,
+      0,
+      0,
+      0,
+      112
+    ],
+    [
+      128,
+      352,
+      86,
+      6379,
+      528,
+      12,
+      0,
+      137,
+      520
+    ],
+    [
+      0,
+      25,
+      0,
+      2,
+      573,
+      0,
+      0,
+      23,
+      7
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1246,
+      142,
+      0,
+      13
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      5997,
+      0,
+      1
+    ],
+    [
+      1,
+      119,
+      0,
+      0,
+      18,
+      10,
+      0,
+      402,
+      4
+    ],
+    [
+      24,
+      5,
+      2,
+      60,
+      5,
+      25,
+      0,
+      20,
+      183
+    ]
+  ],
+  "per_class": [
+    {
+      "class_id": 1,
+      "class_name": "Corn",
+      "precision": 0.974122300972474,
+      "recall": 0.9786388474913065,
+      "f1": 0.9763753510655873,
+      "support": 6039
+    },
+    {
+      "class_id": 2,
+      "class_name": "Cotton",
+      "precision": 0.6089466089466089,
+      "recall": 0.6089466089466089,
+      "f1": 0.6089466089466089,
+      "support": 1386
+    },
+    {
+      "class_id": 3,
+      "class_name": "Sesame",
+      "precision": 0.9032901296111665,
+      "recall": 0.7562604340567612,
+      "f1": 0.8232621535665606,
+      "support": 1198
+    },
+    {
+      "class_id": 4,
+      "class_name": "Broad-leaf soybean",
+      "precision": 0.9718159658744668,
+      "recall": 0.7834684352738884,
+      "f1": 0.8675370597035224,
+      "support": 8142
+    },
+    {
+      "class_id": 5,
+      "class_name": "Narrow-leaf soybean",
+      "precision": 0.3890020366598778,
+      "recall": 0.9095238095238095,
+      "f1": 0.5449358059914408,
+      "support": 630
+    },
+    {
+      "class_id": 6,
+      "class_name": "Rice",
+      "precision": 0.9141599413059428,
+      "recall": 0.8893647394718058,
+      "f1": 0.9015918958031838,
+      "support": 1401
+    },
+    {
+      "class_id": 7,
+      "class_name": "Water",
+      "precision": 0.976869196937612,
+      "recall": 0.999000499750125,
+      "f1": 0.987810904299127,
+      "support": 6003
+    },
+    {
+      "class_id": 8,
+      "class_name": "Roads and houses",
+      "precision": 0.5338645418326693,
+      "recall": 0.7256317689530686,
+      "f1": 0.6151491966335119,
+      "support": 554
+    },
+    {
+      "class_id": 9,
+      "class_name": "Mixed weed",
+      "precision": 0.1969860064585576,
+      "recall": 0.5648148148148148,
+      "f1": 0.29209896249002393,
+      "support": 324
+    }
+  ],
+  "protocol": "spatial_block",
+  "seed": 101,
+  "method": "E4",
+  "fingerprint": "40f3b63fdb3a186516d836633114ee125c51b68ad598ca7a5ab5cd9b8d4b05d6",
+  "split_digest": "1b3919017a084c2a91be63aab900cf70723ca9e1635ff7a52db756ccd8c84712",
+  "feature_count": 6,
+  "preprocessing_seconds": 0.23544630000105826,
+  "search_seconds": 38.80514439999388,
+  "fit_seconds": 0.791353499997058,
+  "prediction_seconds": 5.2902997999990475,
+  "validation_macro_f1": 0.729354602983404,
+  "selected_configuration": {
+    "protocol": "spatial_block",
+    "seed": 101,
+    "method": "E4",
+    "requested_count": 6,
+    "feature_count": 6,
+    "parameters": {
+      "C": 10.0,
+      "gamma": "scale"
+    },
+    "validation_macro_f1": 0.729354602983404,
+    "fit_seconds": 0.791353499997058
+  },
+  "selected_bands_zero_based": [
+    269,
+    147,
+    143,
+    139,
+    135,
+    0
+  ],
+  "training_counts": {
+    "1": 1000,
+    "2": 1000,
+    "3": 656,
+    "4": 1000,
+    "5": 1000,
+    "6": 1000,
+    "7": 1000,
+    "8": 1000,
+    "9": 1000
+  },
+  "majority_uses_uncapped_training_priors": false
+}

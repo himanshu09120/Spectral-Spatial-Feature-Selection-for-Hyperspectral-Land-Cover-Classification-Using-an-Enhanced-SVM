@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+  "tests": 27,
+  "seconds": 34.306,
+  "exit_code": 0,
+  "note": "Full suite after final regression addition; earlier tests.log records the 26-test run."
+}

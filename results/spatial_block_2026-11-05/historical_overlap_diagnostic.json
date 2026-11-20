@@ -1,0 +1,120 @@
+{
+  "description": "Reconstructed historical pixel splits; exact Chebyshev distance <=2 criterion for two 3x3 windows. No model rerun.",
+  "records": [
+    {
+      "seed": 7,
+      "validation_windows_overlapping_train": {
+        "count": 14083,
+        "total": 30681,
+        "fraction": 0.4590137218473974
+      },
+      "test_windows_overlapping_train": {
+        "count": 14065,
+        "total": 30682,
+        "fraction": 0.45841209829867674
+      },
+      "validation_windows_overlapping_train_pool": {
+        "count": 30681,
+        "total": 30681,
+        "fraction": 1.0
+      },
+      "test_windows_overlapping_train_pool": {
+        "count": 30682,
+        "total": 30682,
+        "fraction": 1.0
+      }
+    },
+    {
+      "seed": 19,
+      "validation_windows_overlapping_train": {
+        "count": 14170,
+        "total": 30681,
+        "fraction": 0.46184935301978425
+      },
+      "test_windows_overlapping_train": {
+        "count": 14069,
+        "total": 30682,
+        "fraction": 0.45854246789648656
+      },
+      "validation_windows_overlapping_train_pool": {
+        "count": 30681,
+        "total": 30681,
+        "fraction": 1.0
+      },
+      "test_windows_overlapping_train_pool": {
+        "count": 30682,
+        "total": 30682,
+        "fraction": 1.0
+      }
+    },
+    {
+      "seed": 42,
+      "validation_windows_overlapping_train": {
+        "count": 14089,
+        "total": 30681,
+        "fraction": 0.45920928261790683
+      },
+      "test_windows_overlapping_train": {
+        "count": 14122,
+        "total": 30682,
+        "fraction": 0.46026986506746626
+      },
+      "validation_windows_overlapping_train_pool": {
+        "count": 30681,
+        "total": 30681,
+        "fraction": 1.0
+      },
+      "test_windows_overlapping_train_pool": {
+        "count": 30682,
+        "total": 30682,
+        "fraction": 1.0
+      }
+    },
+    {
+      "seed": 73,
+      "validation_windows_overlapping_train": {
+        "count": 14148,
+        "total": 30681,
+        "fraction": 0.4611322968612496
+      },
+      "test_windows_overlapping_train": {
+        "count": 14130,
+        "total": 30682,
+        "fraction": 0.46053060426308584
+      },
+      "validation_windows_overlapping_train_pool": {
+        "count": 30680,
+        "total": 30681,
+        "fraction": 0.9999674065382484
+      },
+      "test_windows_overlapping_train_pool": {
+        "count": 30682,
+        "total": 30682,
+        "fraction": 1.0
+      }
+    },
+    {
+      "seed": 101,
+      "validation_windows_overlapping_train": {
+        "count": 14081,
+        "total": 30681,
+        "fraction": 0.45894853492389426
+      },
+      "test_windows_overlapping_train": {
+        "count": 14216,
+        "total": 30682,
+        "fraction": 0.46333355061599635
+      },
+      "validation_windows_overlapping_train_pool": {
+        "count": 30681,
+        "total": 30681,
+        "fraction": 1.0
+      },
+      "test_windows_overlapping_train_pool": {
+        "count": 30681,
+        "total": 30682,
+        "fraction": 0.9999674076005476
+      }
+    }
+  ]
+}

@@ -28,7 +28,7 @@ class NonLearningStub:
 class OrchestrationTests(unittest.TestCase):
     def config(self):
         config = json.loads((ROOT / "config" / "config.json").read_text())
-        config.update(seeds=[42], band_counts=[2, 3], component_counts=[2, 3],
+        config.update(seeds=[42], protocols=["pixel"], band_counts=[2, 3], component_counts=[2, 3],
                       train_cap_per_class=24, correlation_threshold=.999)
         config["svm"].update(C=[1], gamma=["scale"])
         config["random_forest"]["n_estimators"] = [2]
@@ -68,7 +68,7 @@ class OrchestrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(PermissionError):
                 run(cube, labels, config, Path(directory), "disabled")
-        split = make_split(labels, config, 42)
+        split = make_split(labels, config, 42, "pixel")
         feature_factory = FeatureFactory(cube, labels, split, config, 42)
         rep = feature_factory.build("E3", 3)
         before = rep.transform(cube.reshape(-1, 12), split["train"])

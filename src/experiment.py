@@ -22,7 +22,7 @@ from .data_loader import CLASS_IDS
 from .dimensionality_reduction import MNF
 from .evaluation import aggregate_results, classification_metrics, write_json
 from .feature_selection import FisherSelector
-from .preprocessing import make_split, training_noise_pairs, training_scaler
+from .preprocessing import make_split, spatial_partitions, training_noise_pairs, training_scaler
 from .spatial_features import spatial_features
 from .visualization import (confusion_figures, dataset_figures, fisher_figure,
                             prediction_figures, result_figures)
@@ -223,7 +223,7 @@ def execute_method(method, factory, output, protocol, seed, fingerprint):
     search_seconds = time.perf_counter() - search_start
     model, rep, selected = best
     raw = factory.raw(rep)
-    # Test measurements and labels are accessed for scoring only after selection finishes.
+    # No test prediction/scoring occurs until this method's selection is frozen.
     start = time.perf_counter()
     prediction = batched_predict(model, rep, raw, split["test"], config["execution"]["prediction_batch_size"],
                                  config["execution"].get("prediction_workers", 1))
@@ -277,10 +277,21 @@ def run(cube, labels, config, output, fingerprint):
     if config["svm"]["linear"]:
         methods.insert(2, "E1_linear")
     with threadpool_limits(limits=config["execution"]["threads"]):
-        dataset_figures(cube, labels, output / "figures" / "dataset", config["execution"]["figure_dpi"])
+        # Freeze every split and check MNF feasibility before any model evaluation.
+        splits = {}
         for protocol in config["protocols"]:
             for seed in config["seeds"]:
                 split = make_split(labels, config, seed, protocol)
+                training_noise_pairs(cube, split["train"], seed=seed,
+                    min_pairs=config["mnf"]["min_noise_pairs"],
+                    max_pairs=config["mnf"]["max_noise_pairs"])
+                splits[protocol, seed] = split
+                if protocol == "spatial_block":
+                    _, audit = spatial_partitions(labels, config, seed)
+                    write_json(output / "metrics" / protocol / f"seed_{seed}" / "spatial_audit.json", audit)
+        for protocol in config["protocols"]:
+            for seed in config["seeds"]:
+                split = splits[protocol, seed]
                 folder = output / "metrics" / protocol / f"seed_{seed}"
                 folder.mkdir(parents=True, exist_ok=True)
                 np.savez_compressed(folder / "split_indices.npz", **split)
@@ -297,6 +308,8 @@ def run(cube, labels, config, output, fingerprint):
                         raise
                     aggregate_results(output, config["seeds"])
         raw, summary = aggregate_results(output, config["seeds"])
+        # Full-scene descriptive statistics are generated only after evaluation.
+        dataset_figures(cube, labels, output / "figures" / "dataset", config["execution"]["figure_dpi"])
         result_figures(output, summary, config["execution"]["figure_dpi"])
         LOG.info("Final test results:\n%s", summary[["protocol", "method", "accuracy_mean", "macro_f1_mean", "n_seeds", "complete"]].to_string(index=False))
         return raw, summary

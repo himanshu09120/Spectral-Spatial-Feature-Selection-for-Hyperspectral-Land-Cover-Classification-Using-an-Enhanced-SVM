@@ -1,0 +1,106 @@
+[
+  {
+    "protocol": "spatial_block",
+    "seed": 7,
+    "method": "E3",
+    "requested_count": 20,
+    "feature_count": 20,
+    "parameters": {
+      "C": 1.0,
+      "gamma": "scale"
+    },
+    "validation_macro_f1": 0.9563743954431067,
+    "fit_seconds": 0.6064664000004996
+  },
+  {
+    "protocol": "spatial_block",
+    "seed": 7,
+    "method": "E3",
+    "requested_count": 20,
+    "feature_count": 20,
+    "parameters": {
+      "C": 1.0,
+      "gamma": 0.01
+    },
+    "validation_macro_f1": 0.9616802836538741,
+    "fit_seconds": 0.4781602000002749
+  },
+  {
+    "protocol": "spatial_block",
+    "seed": 7,
+    "method": "E3",
+    "requested_count": 20,
+    "feature_count": 20,
+    "parameters": {
+      "C": 10.0,
+      "gamma": "scale"
+    },
+    "validation_macro_f1": 0.9562708144772264,
+    "fit_seconds": 0.4985147999977926
+  },
+  {
+    "protocol": "spatial_block",
+    "seed": 7,
+    "method": "E3",
+    "requested_count": 20,
+    "feature_count": 20,
+    "parameters": {
+      "C": 10.0,
+      "gamma": 0.01
+    },
+    "validation_macro_f1": 0.9700349159098303,
+    "fit_seconds": 0.2845478000017465
+  },
+  {
+    "protocol": "spatial_block",
+    "seed": 7,
+    "method": "E3",
+    "requested_count": 50,
+    "feature_count": 50,
+    "parameters": {
+      "C": 1.0,
+      "gamma": "scale"
+    },
+    "validation_macro_f1": 0.9408128209586466,
+    "fit_seconds": 1.7236730000004172
+  },
+  {
+    "protocol": "spatial_block",
+    "seed": 7,
+    "method": "E3",
+    "requested_count": 50,
+    "feature_count": 50,
+    "parameters": {
+      "C": 1.0,
+      "gamma": 0.01
+    },
+    "validation_macro_f1": 0.950933157112626,
+    "fit_seconds": 1.126104499999201
+  },
+  {
+    "protocol": "spatial_block",
+    "seed": 7,
+    "method": "E3",
+    "requested_count": 50,
+    "feature_count": 50,
+    "parameters": {
+      "C": 10.0,
+      "gamma": "scale"
+    },
+    "validation_macro_f1": 0.9440524682849011,
+    "fit_seconds": 1.4989209999985178
+  },
+  {
+    "protocol": "spatial_block",
+    "seed": 7,
+    "method": "E3",
+    "requested_count": 50,
+    "feature_count": 50,
+    "parameters": {
+      "C": 10.0,
+      "gamma": 0.01
+    },
+    "validation_macro_f1": 0.957661282184909,
+    "fit_seconds": 1.0802303000018583
+  }
+]

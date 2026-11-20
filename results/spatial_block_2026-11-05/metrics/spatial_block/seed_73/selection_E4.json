@@ -1,0 +1,54 @@
+[
+  {
+    "protocol": "spatial_block",
+    "seed": 73,
+    "method": "E4",
+    "requested_count": 6,
+    "feature_count": 6,
+    "parameters": {
+      "C": 1.0,
+      "gamma": "scale"
+    },
+    "validation_macro_f1": 0.7077874370483388,
+    "fit_seconds": 1.1849900000015623
+  },
+  {
+    "protocol": "spatial_block",
+    "seed": 73,
+    "method": "E4",
+    "requested_count": 6,
+    "feature_count": 6,
+    "parameters": {
+      "C": 1.0,
+      "gamma": 0.01
+    },
+    "validation_macro_f1": 0.6660428207561785,
+    "fit_seconds": 2.0035598000031314
+  },
+  {
+    "protocol": "spatial_block",
+    "seed": 73,
+    "method": "E4",
+    "requested_count": 6,
+    "feature_count": 6,
+    "parameters": {
+      "C": 10.0,
+      "gamma": "scale"
+    },
+    "validation_macro_f1": 0.7363199003133765,
+    "fit_seconds": 1.138774300001387
+  },
+  {
+    "protocol": "spatial_block",
+    "seed": 73,
+    "method": "E4",
+    "requested_count": 6,
+    "feature_count": 6,
+    "parameters": {
+      "C": 10.0,
+      "gamma": 0.01
+    },
+    "validation_macro_f1": 0.6862692372112492,
+    "fit_seconds": 1.4424843999950099
+  }
+]

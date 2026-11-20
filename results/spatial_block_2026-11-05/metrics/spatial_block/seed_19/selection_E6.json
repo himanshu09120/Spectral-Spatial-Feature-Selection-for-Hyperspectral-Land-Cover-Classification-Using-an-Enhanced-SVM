@@ -1,0 +1,26 @@
+[
+  {
+    "protocol": "spatial_block",
+    "seed": 19,
+    "method": "E6",
+    "requested_count": 6,
+    "feature_count": 18,
+    "parameters": {
+      "n_estimators": 100
+    },
+    "validation_macro_f1": 0.8084081273754395,
+    "fit_seconds": 11.343948399997316
+  },
+  {
+    "protocol": "spatial_block",
+    "seed": 19,
+    "method": "E6",
+    "requested_count": 6,
+    "feature_count": 18,
+    "parameters": {
+      "n_estimators": 200
+    },
+    "validation_macro_f1": 0.810067269205409,
+    "fit_seconds": 21.428236700005073
+  }
+]

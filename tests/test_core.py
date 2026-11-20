@@ -148,8 +148,8 @@ class ProtocolTests(unittest.TestCase):
     def test_splits_reproducible_disjoint_and_capped(self):
         labels = np.tile(np.arange(10), (100, 10))
         self.config["train_cap_per_class"] = 10
-        split = make_split(labels, self.config, 42)
-        again = make_split(labels, self.config, 42)
+        split = make_split(labels, self.config, 42, "pixel")
+        again = make_split(labels, self.config, 42, "pixel")
         for name in split:
             np.testing.assert_array_equal(split[name], again[name])
             self.assertTrue(np.all(labels.ravel()[split[name]] > 0))

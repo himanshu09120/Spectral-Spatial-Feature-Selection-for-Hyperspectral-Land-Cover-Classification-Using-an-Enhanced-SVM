@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import numpy as np
-from scipy.ndimage import binary_erosion
+from scipy.ndimage import binary_dilation, binary_erosion
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
@@ -13,7 +13,67 @@ def assert_disjoint(*partitions):
         raise ValueError("Leakage: partitions overlap or contain repeated indices")
 
 
-def make_split(labels, config, seed, protocol="pixel"):
+def assert_spatial_separation(shape, partitions, window):
+    """Check actual square feature supports, including diagonal neighbours."""
+    occupied = np.zeros(shape, dtype=bool)
+    for indices in partitions:
+        mask = np.zeros(shape, dtype=bool)
+        mask.ravel()[indices] = True
+        footprint = binary_dilation(mask, structure=np.ones((window, window), dtype=bool))
+        if np.any(occupied & footprint):
+            raise ValueError("Leakage: spatial feature footprints overlap across partitions")
+        occupied |= footprint
+
+
+def spatial_partitions(labels, config, seed):
+    """First coverage-feasible block permutation; never inspect spectra or scores.
+
+    Labels are used only for stratification/coverage. Failed assignments are
+    rejected before any training. Seeds and block geometry are never changed.
+    """
+    settings = config["spatial_block"]
+    size, buffer = settings["block_size"], settings["buffer"]
+    radius = config["spatial_window"] // 2
+    if type(size) is not int or size <= 2 * buffer:
+        raise ValueError("Block size must be an integer greater than twice the buffer")
+    if type(buffer) is not int or buffer < max(1, radius):
+        raise ValueError("Block buffer per partition must be >= max(1, window radius)")
+    attempts = settings.get("max_assignment_attempts", 1)
+    minimum = settings.get("min_class_pixels", 1)
+    if type(attempts) is not int or attempts < 1 or type(minimum) is not int or minimum < 1:
+        raise ValueError("Assignment attempts and minimum class pixels must be positive integers")
+    rows, cols = np.indices(labels.shape)
+    blocks = rows // size * ((labels.shape[1] + size - 1) // size) + cols // size
+    ids = np.unique(blocks)
+    ntrain = int(len(ids) * config["split"]["train"])
+    nval = int(len(ids) * config["split"]["validation"])
+    if min(ntrain, nval, len(ids) - ntrain - nval) < 1:
+        raise ValueError("Too few blocks for three nonempty partitions")
+    rng = np.random.default_rng(seed)
+    classes = np.unique(labels[labels > 0])
+    for attempt in range(1, attempts + 1):
+        shuffled = rng.permutation(ids)
+        groups = np.split(shuffled, [ntrain, ntrain + nval])
+        partitions = []
+        for group in groups:
+            # Square erosion is essential: default cross erosion misses corners.
+            mask = binary_erosion(np.isin(blocks, group),
+                                  structure=np.ones((3, 3), dtype=bool),
+                                  iterations=buffer, border_value=0)
+            partitions.append(np.flatnonzero(mask.ravel() & (labels.ravel() > 0)))
+        if all(all(np.count_nonzero(labels.ravel()[p] == c) >= minimum for c in classes)
+               for p in partitions):
+            assert_spatial_separation(labels.shape, partitions, config["spatial_window"])
+            return partitions, {"assignment_attempt": attempt, "block_size": size,
+                "buffer_per_partition": buffer, "min_class_pixels": minimum,
+                "block_ids": [g.tolist() for g in groups],
+                "excluded_labelled_pixels": int(np.count_nonzero(labels) - sum(map(len, partitions))),
+                "footprints_disjoint": True}
+    raise ValueError(f"spatial_block seed {seed}: no all-class assignment in {attempts} attempts "
+                     f"with >= {minimum} pixels per class per partition; do not drop classes silently")
+
+
+def make_split(labels, config, seed, protocol="spatial_block"):
     flat = labels.ravel()
     labelled = np.flatnonzero(flat > 0)
     fractions = config["split"]
@@ -23,24 +83,7 @@ def make_split(labels, config, seed, protocol="pixel"):
         validation, test = train_test_split(rest, test_size=fractions["test"] / (1 - fractions["train"]),
                                             stratify=flat[rest], random_state=seed)
     elif protocol == "spatial_block":
-        settings = config["spatial_block"]
-        buffer = settings["buffer"]
-        if buffer < config["spatial_window"] - 1:
-            raise ValueError("Block buffer must be >= window-1 to separate spatial feature footprints")
-        rows, cols = np.indices(labels.shape)
-        blocks = rows // settings["block_size"] * (1 + (labels.shape[1] - 1) // settings["block_size"]) + cols // settings["block_size"]
-        ids = np.unique(blocks)
-        rng = np.random.default_rng(seed)
-        rng.shuffle(ids)
-        ntrain, nval = int(len(ids) * fractions["train"]), int(len(ids) * fractions["validation"])
-        groups = [ids[:ntrain], ids[ntrain:ntrain + nval], ids[ntrain + nval:]]
-        partitions = []
-        for group in groups:
-            mask = np.isin(blocks, group)
-            if buffer:
-                mask = binary_erosion(mask, iterations=buffer, border_value=0)
-            partitions.append(np.flatnonzero(mask.ravel() & (flat > 0)))
-        train_pool, validation, test = partitions
+        (train_pool, validation, test), _ = spatial_partitions(labels, config, seed)
     else:
         raise ValueError(f"Unknown protocol {protocol}")
     assert_disjoint(train_pool, validation, test)

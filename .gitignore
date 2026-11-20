@@ -6,6 +6,7 @@ __pycache__/
 data/raw/*
 !data/raw/.gitkeep
 outputs/
+results/*/models/
 *.part
 *.zip
 tmp/

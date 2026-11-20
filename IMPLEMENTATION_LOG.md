@@ -241,3 +241,23 @@ When the owner explicitly decides to train later, use `.venv/bin/python -m src.m
 After real experiments, inspect `outputs/results.md`, all `metrics/*.csv`, per-seed selection audits and `figures/`; then replace the report's pending entries with measured values and discuss observed gains or losses. Fill real contribution details, verify the course permits a Python implementation launched through MATLAB, test Main.m in MATLAB, and publish/verify the repository URL for final submission.
 
 **Deviations from the supplied master prompt:** real training and synthetic classifier smoke training were deliberately omitted because the owner's direct instruction prohibited them. MATLAB runtime testing is unavailable. No request was made to publish changes, so work remains local. No course PDF was present. Empirical sections remain marked pending rather than inventing results. The report's Green et al. citation title/authors/year were verified in the search-indexed original scan, but full publisher/scan access was unavailable and is disclosed in the reference.
+
+
+## 5 November 2026 - completed spatial leakage correction and rerun
+
+Default splitting now uses 40 x 40 spatial blocks with square two-pixel erosion per partition side and explicit nonoverlapping 3 x 3 footprint assertions. First-feasible class-coverage-constrained assignments preserve the five original seeds and all nine classes. All preprocessing remains training-only; perturbation and evaluation-order regressions verify isolation. The full 27-test suite passes.
+
+Actually reran all seven methods over all five seeds (35 evaluations, 155 candidate fits), with the original candidate grid and caps. Independent prediction-based audit passes, including split reconstruction, class coverage, footprint separation and training-only MNF pairs. New results are in results/spatial_block_2026-11-05/, with comparison.md, raw metrics, predictions, models, source snapshot and audit. Historical report/evidence files were verified byte-for-byte unchanged; the historical pixel classifiers were not rerun.
+
+Spatial FRSS-SVM OA is 96.189 +/- 1.144 percent and macro-F1 is 87.695 +/- 3.042 percent (sample SD). MNF-SVM leads at 91.588 +/- 2.433 percent macro-F1. The comparison documents same-scene autocorrelation, label-conditioned coverage, changed test populations, buffer exclusions and small class supports. No test-score-based adjustments were made.
+
+
+## 20 November 2026 - integrated the spatial leakage correction into report, PDF and slides
+
+The code fix, tests and rerun from 5 November were complete but uncommitted and not yet reflected in report/final_report.md, output/pdf/final_report.pdf or report/presentation.pptx, which still described only the original random-pixel protocol. Re-ran the independent audit against results/spatial_block_2026-11-05/ (PASS, 35 evaluations, 155 candidate fits) and the full 27-test suite (OK) before editing documentation, to confirm the uncommitted fix was sound rather than taking the prior session's notes on faith.
+
+Added a "spatial leakage found and corrected" paragraph to report/final_report.md Section 7, rewrote Section 11 to describe the completed (rather than infeasible) spatial-block protocol, added a corrected-results comparison table and two new figures to Section 13, and updated the abstract, limitations, conclusion and reproducibility appendix to present the spatial-block numbers as the more defensible estimate and the random-pixel numbers as a leakage-inflated upper bound. Copied three figures from results/spatial_block_2026-11-05/ into report/figures/. Regenerated output/pdf/final_report.pdf with scripts/render_report.py.
+
+Updated report/presentation_outline.md with a new talking point on the leakage finding and correction. Edited report/presentation.pptx directly with python-pptx: duplicated the "Overall Results" slide (preserving its relationships' rIds so the duplicate's images resolve correctly) to create a new "Spatial Leakage: Found and Corrected" slide with its own stat callouts and the corrected-protocol chart image, and edited text runs in place on the Limitations and Conclusion slides. Verified the edited deck on a scratch copy first (zip integrity, slide titles/order, text and image content) before applying the same script to the committed file.
+
+scripts/finalize_report.py was not run for this update: it regenerates the report from the original pixel-protocol outputs/ tree only and has no knowledge of the spatial-block correction, so the new sections were written by hand from results/spatial_block_2026-11-05/comparison.md and review.md instead.

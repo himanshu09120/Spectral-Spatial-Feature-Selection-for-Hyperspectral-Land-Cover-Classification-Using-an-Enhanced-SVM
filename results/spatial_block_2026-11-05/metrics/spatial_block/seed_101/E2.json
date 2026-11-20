@@ -1,0 +1,218 @@
+{
+  "accuracy": 0.9460217315106905,
+  "macro_precision": 0.8598457865409663,
+  "macro_recall": 0.9228656829204716,
+  "macro_f1": 0.8849676716397991,
+  "confusion_matrix": [
+    [
+      6021,
+      0,
+      0,
+      12,
+      0,
+      1,
+      0,
+      2,
+      3
+    ],
+    [
+      0,
+      1099,
+      5,
+      30,
+      77,
+      0,
+      0,
+      175,
+      0
+    ],
+    [
+      0,
+      20,
+      1100,
+      47,
+      26,
+      0,
+      0,
+      0,
+      5
+    ],
+    [
+      112,
+      302,
+      88,
+      7307,
+      182,
+      2,
+      0,
+      112,
+      37
+    ],
+    [
+      0,
+      25,
+      0,
+      6,
+      597,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1391,
+      0,
+      4,
+      5
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      5998,
+      0,
+      1
+    ],
+    [
+      2,
+      15,
+      0,
+      6,
+      26,
+      2,
+      1,
+      500,
+      2
+    ],
+    [
+      17,
+      0,
+      0,
+      3,
+      2,
+      0,
+      0,
+      24,
+      278
+    ]
+  ],
+  "per_class": [
+    {
+      "class_id": 1,
+      "class_name": "Corn",
+      "precision": 0.9785470502194051,
+      "recall": 0.9970193740685543,
+      "f1": 0.9876968503937008,
+      "support": 6039
+    },
+    {
+      "class_id": 2,
+      "class_name": "Cotton",
+      "precision": 0.7522245037645449,
+      "recall": 0.7929292929292929,
+      "f1": 0.7720407446434844,
+      "support": 1386
+    },
+    {
+      "class_id": 3,
+      "class_name": "Sesame",
+      "precision": 0.9220452640402347,
+      "recall": 0.9181969949916527,
+      "f1": 0.9201171058134672,
+      "support": 1198
+    },
+    {
+      "class_id": 4,
+      "class_name": "Broad-leaf soybean",
+      "precision": 0.985966806099042,
+      "recall": 0.8974453451240482,
+      "f1": 0.9396257956664309,
+      "support": 8142
+    },
+    {
+      "class_id": 5,
+      "class_name": "Narrow-leaf soybean",
+      "precision": 0.656043956043956,
+      "recall": 0.9476190476190476,
+      "f1": 0.7753246753246753,
+      "support": 630
+    },
+    {
+      "class_id": 6,
+      "class_name": "Rice",
+      "precision": 0.9935714285714285,
+      "recall": 0.9928622412562456,
+      "f1": 0.9932167083184577,
+      "support": 1401
+    },
+    {
+      "class_id": 7,
+      "class_name": "Water",
+      "precision": 0.9998333055509252,
+      "recall": 0.9991670831251042,
+      "f1": 0.9995000833194467,
+      "support": 6003
+    },
+    {
+      "class_id": 8,
+      "class_name": "Roads and houses",
+      "precision": 0.6105006105006106,
+      "recall": 0.9025270758122743,
+      "f1": 0.7283321194464676,
+      "support": 554
+    },
+    {
+      "class_id": 9,
+      "class_name": "Mixed weed",
+      "precision": 0.8398791540785498,
+      "recall": 0.8580246913580247,
+      "f1": 0.8488549618320611,
+      "support": 324
+    }
+  ],
+  "protocol": "spatial_block",
+  "seed": 101,
+  "method": "E2",
+  "fingerprint": "40f3b63fdb3a186516d836633114ee125c51b68ad598ca7a5ab5cd9b8d4b05d6",
+  "split_digest": "1b3919017a084c2a91be63aab900cf70723ca9e1635ff7a52db756ccd8c84712",
+  "feature_count": 20,
+  "preprocessing_seconds": 1.1834282999989227,
+  "search_seconds": 86.42241300000023,
+  "fit_seconds": 1.5457562000010512,
+  "prediction_seconds": 3.5104254000034416,
+  "validation_macro_f1": 0.9004593134734926,
+  "selected_configuration": {
+    "protocol": "spatial_block",
+    "seed": 101,
+    "method": "E2",
+    "requested_count": 20,
+    "feature_count": 20,
+    "parameters": {
+      "C": 10.0,
+      "gamma": 0.01
+    },
+    "validation_macro_f1": 0.9004593134734926,
+    "fit_seconds": 1.5457562000010512
+  },
+  "selected_bands_zero_based": null,
+  "training_counts": {
+    "1": 1000,
+    "2": 1000,
+    "3": 656,
+    "4": 1000,
+    "5": 1000,
+    "6": 1000,
+    "7": 1000,
+    "8": 1000,
+    "9": 1000
+  },
+  "majority_uses_uncapped_training_priors": false
+}

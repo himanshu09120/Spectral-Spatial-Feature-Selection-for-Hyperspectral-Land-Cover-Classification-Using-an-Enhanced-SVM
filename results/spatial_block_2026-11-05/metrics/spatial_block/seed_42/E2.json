@@ -1,0 +1,218 @@
+{
+  "accuracy": 0.9560584291187739,
+  "macro_precision": 0.8762661192940802,
+  "macro_recall": 0.9506277233545808,
+  "macro_f1": 0.9054055692056868,
+  "confusion_matrix": [
+    [
+      2144,
+      0,
+      0,
+      7,
+      0,
+      2,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      553,
+      0,
+      4,
+      6,
+      0,
+      0,
+      26,
+      0
+    ],
+    [
+      0,
+      6,
+      623,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      117,
+      425,
+      33,
+      7394,
+      181,
+      0,
+      0,
+      12,
+      38
+    ],
+    [
+      0,
+      37,
+      0,
+      12,
+      580,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      20,
+      0,
+      0,
+      0,
+      0,
+      2172,
+      2,
+      32,
+      1
+    ],
+    [
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9259,
+      12,
+      18
+    ],
+    [
+      0,
+      23,
+      0,
+      1,
+      16,
+      1,
+      0,
+      806,
+      7
+    ],
+    [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      34,
+      424
+    ]
+  ],
+  "per_class": [
+    {
+      "class_id": 1,
+      "class_name": "Corn",
+      "precision": 0.9378827646544182,
+      "recall": 0.9944341372912802,
+      "f1": 0.9653309320126069,
+      "support": 2156
+    },
+    {
+      "class_id": 2,
+      "class_name": "Cotton",
+      "precision": 0.5291866028708134,
+      "recall": 0.9388794567062818,
+      "f1": 0.6768665850673194,
+      "support": 589
+    },
+    {
+      "class_id": 3,
+      "class_name": "Sesame",
+      "precision": 0.9496951219512195,
+      "recall": 0.968895800933126,
+      "f1": 0.9591993841416474,
+      "support": 643
+    },
+    {
+      "class_id": 4,
+      "class_name": "Broad-leaf soybean",
+      "precision": 0.994619316653215,
+      "recall": 0.9017073170731708,
+      "f1": 0.9458871689906614,
+      "support": 8200
+    },
+    {
+      "class_id": 5,
+      "class_name": "Narrow-leaf soybean",
+      "precision": 0.7407407407407407,
+      "recall": 0.9206349206349206,
+      "f1": 0.8209483368719037,
+      "support": 630
+    },
+    {
+      "class_id": 6,
+      "class_name": "Rice",
+      "precision": 0.9977032613688562,
+      "recall": 0.9753030983385721,
+      "f1": 0.9863760217983651,
+      "support": 2227
+    },
+    {
+      "class_id": 7,
+      "class_name": "Water",
+      "precision": 0.9997840406003672,
+      "recall": 0.9962341295459436,
+      "f1": 0.9980059283212073,
+      "support": 9294
+    },
+    {
+      "class_id": 8,
+      "class_name": "Roads and houses",
+      "precision": 0.8732394366197183,
+      "recall": 0.9437939110070258,
+      "f1": 0.9071468767585819,
+      "support": 854
+    },
+    {
+      "class_id": 9,
+      "class_name": "Mixed weed",
+      "precision": 0.8635437881873728,
+      "recall": 0.9157667386609071,
+      "f1": 0.8888888888888888,
+      "support": 463
+    }
+  ],
+  "protocol": "spatial_block",
+  "seed": 42,
+  "method": "E2",
+  "fingerprint": "40f3b63fdb3a186516d836633114ee125c51b68ad598ca7a5ab5cd9b8d4b05d6",
+  "split_digest": "02ccfc1ae1ffdee26180c68b986f7353726db8f2a64dc62450b2062ca85b48b5",
+  "feature_count": 50,
+  "preprocessing_seconds": 0.7693366999956197,
+  "search_seconds": 73.81065970000054,
+  "fit_seconds": 1.442907099997683,
+  "prediction_seconds": 2.9174218000043766,
+  "validation_macro_f1": 0.9431778053670232,
+  "selected_configuration": {
+    "protocol": "spatial_block",
+    "seed": 42,
+    "method": "E2",
+    "requested_count": 50,
+    "feature_count": 50,
+    "parameters": {
+      "C": 10.0,
+      "gamma": 0.01
+    },
+    "validation_macro_f1": 0.9431778053670232,
+    "fit_seconds": 1.442907099997683
+  },
+  "selected_bands_zero_based": null,
+  "training_counts": {
+    "1": 1000,
+    "2": 1000,
+    "3": 720,
+    "4": 1000,
+    "5": 1000,
+    "6": 1000,
+    "7": 1000,
+    "8": 1000,
+    "9": 1000
+  },
+  "majority_uses_uncapped_training_priors": false
+}

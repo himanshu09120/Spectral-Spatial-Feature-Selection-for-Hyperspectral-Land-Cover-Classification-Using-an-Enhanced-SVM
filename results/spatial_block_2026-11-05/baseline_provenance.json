@@ -1,0 +1,7 @@
+{
+  "path": "report\\evidence\\summary.csv",
+  "sha256": "4c4d6c7c4084f3b563577457cce72ea21ff574b4ad80b6c132aa2c945330e419",
+  "historical_fingerprint": "58f8e5ab00fe15cd0179328ae11b7572fce15e3f9eee8fd23e1ddad0142f824b",
+  "baseline_rerun": false,
+  "spatial_fingerprint": "40f3b63fdb3a186516d836633114ee125c51b68ad598ca7a5ab5cd9b8d4b05d6"
+}

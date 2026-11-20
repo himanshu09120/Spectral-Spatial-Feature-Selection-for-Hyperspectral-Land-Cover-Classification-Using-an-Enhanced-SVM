@@ -41,6 +41,15 @@ def validate_config(config):
         raise ValueError("Spatial window must be positive and odd")
     if not config["protocols"] or not set(config["protocols"]) <= {"pixel", "spatial_block"}:
         raise ValueError("Supported protocols: pixel, spatial_block")
+    if "spatial_block" in config["protocols"]:
+        block = config["spatial_block"]
+        if type(block["buffer"]) is not int or block["buffer"] < max(1, config["spatial_window"] // 2):
+            raise ValueError("Spatial buffer per partition must cover the window radius (at least 1 pixel)")
+        if type(block["block_size"]) is not int or block["block_size"] <= 2 * block["buffer"]:
+            raise ValueError("Spatial block size must exceed twice the buffer")
+        for key in ("max_assignment_attempts", "min_class_pixels"):
+            if type(block.get(key, 1)) is not int or block.get(key, 1) < 1:
+                raise ValueError(f"{key} must be a positive integer")
     if not config["svm"]["C"] or any(x <= 0 for x in config["svm"]["C"]):
         raise ValueError("SVM C candidates must be positive")
     if not config["svm"]["gamma"] or any(g not in ("scale", "auto") and (not isinstance(g, (int, float)) or g <= 0) for g in config["svm"]["gamma"]):

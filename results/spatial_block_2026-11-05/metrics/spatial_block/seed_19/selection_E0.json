@@ -1,0 +1,12 @@
+[
+  {
+    "protocol": "spatial_block",
+    "seed": 19,
+    "method": "E0",
+    "requested_count": 1,
+    "feature_count": 1,
+    "parameters": {},
+    "validation_macro_f1": 0.04331473359825945,
+    "fit_seconds": 0.008381999999983236
+  }
+]

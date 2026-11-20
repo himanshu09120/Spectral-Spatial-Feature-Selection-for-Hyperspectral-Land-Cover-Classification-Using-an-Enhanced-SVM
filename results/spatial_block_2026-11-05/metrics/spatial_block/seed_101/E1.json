@@ -1,0 +1,218 @@
+{
+  "accuracy": 0.9351559761654399,
+  "macro_precision": 0.8484077873774292,
+  "macro_recall": 0.9038708801028051,
+  "macro_f1": 0.8648015448897781,
+  "confusion_matrix": [
+    [
+      6037,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      954,
+      2,
+      29,
+      268,
+      0,
+      0,
+      128,
+      5
+    ],
+    [
+      1,
+      41,
+      1049,
+      79,
+      26,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      126,
+      348,
+      13,
+      7215,
+      332,
+      5,
+      0,
+      83,
+      20
+    ],
+    [
+      0,
+      18,
+      0,
+      3,
+      605,
+      0,
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1389,
+      2,
+      0,
+      10
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      5999,
+      0,
+      1
+    ],
+    [
+      0,
+      27,
+      0,
+      1,
+      33,
+      1,
+      0,
+      487,
+      5
+    ],
+    [
+      13,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0,
+      29,
+      277
+    ]
+  ],
+  "per_class": [
+    {
+      "class_id": 1,
+      "class_name": "Corn",
+      "precision": 0.9773352760239599,
+      "recall": 0.9996688193409505,
+      "f1": 0.9883759004584152,
+      "support": 6039
+    },
+    {
+      "class_id": 2,
+      "class_name": "Cotton",
+      "precision": 0.6873198847262247,
+      "recall": 0.6883116883116883,
+      "f1": 0.6878154289834174,
+      "support": 1386
+    },
+    {
+      "class_id": 3,
+      "class_name": "Sesame",
+      "precision": 0.9859022556390977,
+      "recall": 0.8756260434056762,
+      "f1": 0.9274977895667551,
+      "support": 1198
+    },
+    {
+      "class_id": 4,
+      "class_name": "Broad-leaf soybean",
+      "precision": 0.9847140712433465,
+      "recall": 0.8861459100957996,
+      "f1": 0.9328334087529898,
+      "support": 8142
+    },
+    {
+      "class_id": 5,
+      "class_name": "Narrow-leaf soybean",
+      "precision": 0.47675334909377465,
+      "recall": 0.9603174603174603,
+      "f1": 0.6371774618220116,
+      "support": 630
+    },
+    {
+      "class_id": 6,
+      "class_name": "Rice",
+      "precision": 0.9921428571428571,
+      "recall": 0.9914346895074947,
+      "f1": 0.9917886469118172,
+      "support": 1401
+    },
+    {
+      "class_id": 7,
+      "class_name": "Water",
+      "precision": 0.9996667222129645,
+      "recall": 0.9993336665000833,
+      "f1": 0.9995001666111296,
+      "support": 6003
+    },
+    {
+      "class_id": 8,
+      "class_name": "Roads and houses",
+      "precision": 0.6662106703146374,
+      "recall": 0.8790613718411552,
+      "f1": 0.757976653696498,
+      "support": 554
+    },
+    {
+      "class_id": 9,
+      "class_name": "Mixed weed",
+      "precision": 0.865625,
+      "recall": 0.8549382716049383,
+      "f1": 0.860248447204969,
+      "support": 324
+    }
+  ],
+  "protocol": "spatial_block",
+  "seed": 101,
+  "method": "E1",
+  "fingerprint": "40f3b63fdb3a186516d836633114ee125c51b68ad598ca7a5ab5cd9b8d4b05d6",
+  "split_digest": "1b3919017a084c2a91be63aab900cf70723ca9e1635ff7a52db756ccd8c84712",
+  "feature_count": 270,
+  "preprocessing_seconds": 0.10416799999802606,
+  "search_seconds": 79.36794809999992,
+  "fit_seconds": 3.7270581999982824,
+  "prediction_seconds": 9.245525399994222,
+  "validation_macro_f1": 0.8769226052722332,
+  "selected_configuration": {
+    "protocol": "spatial_block",
+    "seed": 101,
+    "method": "E1",
+    "requested_count": 270,
+    "feature_count": 270,
+    "parameters": {
+      "C": 10.0,
+      "gamma": 0.01
+    },
+    "validation_macro_f1": 0.8769226052722332,
+    "fit_seconds": 3.7270581999982824
+  },
+  "selected_bands_zero_based": null,
+  "training_counts": {
+    "1": 1000,
+    "2": 1000,
+    "3": 656,
+    "4": 1000,
+    "5": 1000,
+    "6": 1000,
+    "7": 1000,
+    "8": 1000,
+    "9": 1000
+  },
+  "majority_uses_uncapped_training_priors": false
+}

@@ -1,0 +1,218 @@
+{
+  "accuracy": 0.9713431646074133,
+  "macro_precision": 0.8301653613752915,
+  "macro_recall": 0.9515728660272121,
+  "macro_f1": 0.8538628955850838,
+  "confusion_matrix": [
+    [
+      6090,
+      0,
+      12,
+      24,
+      0,
+      2,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      35,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      121,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      12,
+      160,
+      25,
+      4609,
+      191,
+      4,
+      0,
+      36,
+      35
+    ],
+    [
+      0,
+      23,
+      1,
+      0,
+      1015,
+      0,
+      0,
+      37,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2833,
+      0,
+      0,
+      10
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8286,
+      0,
+      0
+    ],
+    [
+      0,
+      76,
+      1,
+      1,
+      35,
+      0,
+      0,
+      907,
+      5
+    ],
+    [
+      0,
+      2,
+      6,
+      0,
+      5,
+      0,
+      0,
+      5,
+      475
+    ]
+  ],
+  "per_class": [
+    {
+      "class_id": 1,
+      "class_name": "Corn",
+      "precision": 0.9980334316617503,
+      "recall": 0.9934747145187602,
+      "f1": 0.9957488554610857,
+      "support": 6130
+    },
+    {
+      "class_id": 2,
+      "class_name": "Cotton",
+      "precision": 0.11824324324324324,
+      "recall": 0.9210526315789473,
+      "f1": 0.20958083832335328,
+      "support": 38
+    },
+    {
+      "class_id": 3,
+      "class_name": "Sesame",
+      "precision": 0.7289156626506024,
+      "recall": 0.952755905511811,
+      "f1": 0.825938566552901,
+      "support": 127
+    },
+    {
+      "class_id": 4,
+      "class_name": "Broad-leaf soybean",
+      "precision": 0.9933189655172414,
+      "recall": 0.9087145110410094,
+      "f1": 0.9491350906095551,
+      "support": 5072
+    },
+    {
+      "class_id": 5,
+      "class_name": "Narrow-leaf soybean",
+      "precision": 0.813301282051282,
+      "recall": 0.9433085501858736,
+      "f1": 0.8734939759036144,
+      "support": 1076
+    },
+    {
+      "class_id": 6,
+      "class_name": "Rice",
+      "precision": 0.9975352112676056,
+      "recall": 0.9964825888146325,
+      "f1": 0.997008622206581,
+      "support": 2843
+    },
+    {
+      "class_id": 7,
+      "class_name": "Water",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8286
+    },
+    {
+      "class_id": 8,
+      "class_name": "Roads and houses",
+      "precision": 0.9208121827411168,
+      "recall": 0.8848780487804878,
+      "f1": 0.9024875621890547,
+      "support": 1025
+    },
+    {
+      "class_id": 9,
+      "class_name": "Mixed weed",
+      "precision": 0.9013282732447818,
+      "recall": 0.9634888438133874,
+      "f1": 0.9313725490196079,
+      "support": 493
+    }
+  ],
+  "protocol": "spatial_block",
+  "seed": 73,
+  "method": "E1",
+  "fingerprint": "40f3b63fdb3a186516d836633114ee125c51b68ad598ca7a5ab5cd9b8d4b05d6",
+  "split_digest": "060c7c5369e2bae7275dc0323bcf19cdad1dee1c86873bd87b753f66faec9bc4",
+  "feature_count": 270,
+  "preprocessing_seconds": 0.08240929999738,
+  "search_seconds": 92.28888040000311,
+  "fit_seconds": 4.787238099997921,
+  "prediction_seconds": 9.733021600004577,
+  "validation_macro_f1": 0.8725964447110282,
+  "selected_configuration": {
+    "protocol": "spatial_block",
+    "seed": 73,
+    "method": "E1",
+    "requested_count": 270,
+    "feature_count": 270,
+    "parameters": {
+      "C": 10.0,
+      "gamma": 0.01
+    },
+    "validation_macro_f1": 0.8725964447110282,
+    "fit_seconds": 4.787238099997921
+  },
+  "selected_bands_zero_based": null,
+  "training_counts": {
+    "1": 1000,
+    "2": 1000,
+    "3": 1000,
+    "4": 1000,
+    "5": 1000,
+    "6": 1000,
+    "7": 1000,
+    "8": 1000,
+    "9": 1000
+  },
+  "majority_uses_uncapped_training_priors": false
+}
