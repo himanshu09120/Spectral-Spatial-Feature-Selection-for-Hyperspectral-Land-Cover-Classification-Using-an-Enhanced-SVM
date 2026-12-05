@@ -1,0 +1,142 @@
+{
+  "protocol": "spatial_block",
+  "seed": 73,
+  "method": "mnf20_spatial",
+  "accuracy": 0.9887206058190514,
+  "macro_f1": 0.9072641928411953,
+  "confusion_matrix": [
+    [
+      6115,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      6
+    ],
+    [
+      0,
+      30,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      1
+    ],
+    [
+      0,
+      0,
+      127,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      49,
+      0,
+      4958,
+      24,
+      5,
+      0,
+      28,
+      5
+    ],
+    [
+      0,
+      57,
+      0,
+      22,
+      997,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      9,
+      0,
+      2832,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      8274,
+      1,
+      2
+    ],
+    [
+      0,
+      16,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1001,
+      6
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      473
+    ]
+  ],
+  "test_count": 25090,
+  "validation_macro_f1": 0.9240620262096851,
+  "selected_parameters": {
+    "C": 10.0,
+    "gamma": 0.01
+  },
+  "feature_count": 60,
+  "split_digest": "060c7c5369e2bae7275dc0323bcf19cdad1dee1c86873bd87b753f66faec9bc4",
+  "candidates": [
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9221435845023243,
+      "fit_and_validation_seconds": 15.340884599999754
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9215356950959553,
+      "fit_and_validation_seconds": 14.494123100000252
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9198703830547496,
+      "fit_and_validation_seconds": 15.234021400000074
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9240620262096851,
+      "fit_and_validation_seconds": 13.473241700000017
+    }
+  ]
+}

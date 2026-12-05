@@ -1,0 +1,142 @@
+{
+  "protocol": "spatial_block",
+  "seed": 7,
+  "method": "mnf20",
+  "accuracy": 0.9810062638916953,
+  "macro_f1": 0.9449746386784095,
+  "confusion_matrix": [
+    [
+      4281,
+      1,
+      0,
+      13,
+      0,
+      3,
+      0,
+      0,
+      12
+    ],
+    [
+      0,
+      572,
+      0,
+      0,
+      7,
+      0,
+      0,
+      10,
+      0
+    ],
+    [
+      0,
+      3,
+      638,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      60,
+      32,
+      8,
+      7597,
+      60,
+      0,
+      0,
+      1,
+      52
+    ],
+    [
+      0,
+      5,
+      0,
+      40,
+      658,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2748,
+      0,
+      0,
+      19
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      0,
+      2,
+      6505,
+      2,
+      2
+    ],
+    [
+      2,
+      34,
+      0,
+      21,
+      8,
+      3,
+      1,
+      1026,
+      23
+    ],
+    [
+      6,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      28,
+      250
+    ]
+  ],
+  "test_count": 24745,
+  "validation_macro_f1": 0.9700349159098303,
+  "selected_parameters": {
+    "C": 10.0,
+    "gamma": 0.01
+  },
+  "feature_count": 20,
+  "split_digest": "2b88c3ec9521846a235c4cace4926f86db57711005a8aa5df0ddab7a3f747f7b",
+  "candidates": [
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9563743954431067,
+      "fit_and_validation_seconds": 12.259974900000088
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9616802836538741,
+      "fit_and_validation_seconds": 13.685746300001483
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9562708144772264,
+      "fit_and_validation_seconds": 9.501052799998433
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9700349159098303,
+      "fit_and_validation_seconds": 6.5405054000002565
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 function Main(mode)
 %MAIN Portable MATLAB launcher. Main('validate-data') performs no training.
-% Set FRSS_PYTHON to an absolute interpreter path if not using project .venv.
+% Set FRSS_PYTHON to an absolute interpreter path if not using project .venv-final.
 % Main explicitly starts the full experiment; other modes never train.
     if nargin < 1
         mode = 'run';
@@ -20,9 +20,9 @@ function Main(mode)
     interpreter = getenv('FRSS_PYTHON');
     if isempty(interpreter)
         if ispc
-            candidate = fullfile(root, '.venv', 'Scripts', 'python.exe');
+            candidate = fullfile(root, '.venv-final', 'Scripts', 'python.exe');
         else
-            candidate = fullfile(root, '.venv', 'bin', 'python');
+            candidate = fullfile(root, '.venv-final', 'bin', 'python');
         end
         if isfile(candidate)
             interpreter = candidate;
@@ -38,10 +38,10 @@ function Main(mode)
         end
     end
     if isempty(interpreter)
-        error('FRSS:PythonMissing', 'Create .venv or set FRSS_PYTHON. See README.md.');
+        error('FRSS:PythonMissing', 'Create .venv-final or set FRSS_PYTHON. See README.md.');
     end
     command = [shellQuote(interpreter) ' ' shellQuote(entryPoint) ' --config ' ...
-               shellQuote(fullfile(root, 'config', 'config.json')) ' --' mode];
+               shellQuote(fullfile(root, 'config', 'reproduce.json')) ' --' mode];
     if strcmp(mode, 'run')
         command = [command ' --allow-training'];
     end
@@ -50,7 +50,7 @@ function Main(mode)
         error('FRSS:PythonFailed', 'Python exited with status %d.\n%s', status, output);
     end
     if strcmp(mode, 'run')
-        settings = jsondecode(fileread(fullfile(root, 'config', 'config.json')));
+        settings = jsondecode(fileread(fullfile(root, 'config', 'reproduce.json')));
         resultRoot = fullfile(root, settings.output_dir);
         disp(readtable(fullfile(resultRoot, 'metrics', 'summary.csv')));
         disp(readtable(fullfile(resultRoot, 'metrics', 'per_class_summary.csv')));

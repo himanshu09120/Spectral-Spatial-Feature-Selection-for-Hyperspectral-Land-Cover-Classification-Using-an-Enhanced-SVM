@@ -1,0 +1,72 @@
+{
+  "seed": 101,
+  "full_study_plan": {
+    "seeds": [
+      7,
+      19,
+      42,
+      73,
+      101
+    ],
+    "thresholds": [
+      0.8,
+      0.9,
+      0.95,
+      0.98,
+      0.99,
+      0.995
+    ],
+    "sweep_protocol": "spatial_block",
+    "mnf_protocols": [
+      "pixel",
+      "spatial_block"
+    ],
+    "svm_C": [
+      1.0,
+      10.0
+    ],
+    "svm_gamma": [
+      "scale",
+      0.01
+    ],
+    "row_train_fraction": 0.7,
+    "row_validation_block_fraction": 0.15,
+    "output_dir": "results/feedback_2026-12-04"
+  },
+  "execution_partition": {
+    "seeds": [
+      101
+    ],
+    "thresholds": [
+      0.8,
+      0.9,
+      0.95,
+      0.98,
+      0.99,
+      0.995
+    ],
+    "sweep_protocol": "spatial_block",
+    "mnf_protocols": [
+      "pixel",
+      "spatial_block"
+    ],
+    "svm_C": [
+      1.0,
+      10.0
+    ],
+    "svm_gamma": [
+      "scale",
+      0.01
+    ],
+    "row_train_fraction": 0.7,
+    "row_validation_block_fraction": 0.15,
+    "output_dir": "tmp/feedback-worker-101"
+  },
+  "merged": [
+    "results\\feedback_2026-12-04\\spatial_block\\seed_101",
+    "results\\feedback_2026-12-04\\pixel\\seed_101",
+    "results\\feedback_2026-12-04\\row_holdout\\seed_101"
+  ],
+  "skipped_existing": [],
+  "helper_sha256": "31c8a2f12e939ae105906fe2d54e38aa3b951d3c9d6cd6353fd22524d282edc9"
+}

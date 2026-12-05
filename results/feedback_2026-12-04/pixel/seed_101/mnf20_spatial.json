@@ -1,0 +1,142 @@
+{
+  "protocol": "pixel",
+  "seed": 101,
+  "method": "mnf20_spatial",
+  "accuracy": 0.9943615148947266,
+  "macro_f1": 0.9888701783054089,
+  "confusion_matrix": [
+    [
+      5173,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      1246,
+      0,
+      5,
+      4,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      454,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      10,
+      53,
+      0,
+      9347,
+      27,
+      0,
+      4,
+      26,
+      15
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      621,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1777,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10048,
+      4,
+      7
+    ],
+    [
+      0,
+      3,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1062,
+      3
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      3,
+      781
+    ]
+  ],
+  "test_count": 30682,
+  "validation_macro_f1": 0.9870292632777414,
+  "selected_parameters": {
+    "C": 10.0,
+    "gamma": 0.01
+  },
+  "feature_count": 60,
+  "split_digest": "d61f8ba956ca138de35cbb828f81e5bf3db4dc2eba9f0330b77070b06eaf9eb5",
+  "candidates": [
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9820061116976085,
+      "fit_and_validation_seconds": 16.549755600000026
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9807775362156997,
+      "fit_and_validation_seconds": 14.896738899999946
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9844273103955401,
+      "fit_and_validation_seconds": 16.61087409999982
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9870292632777414,
+      "fit_and_validation_seconds": 13.345502300000135
+    }
+  ]
+}

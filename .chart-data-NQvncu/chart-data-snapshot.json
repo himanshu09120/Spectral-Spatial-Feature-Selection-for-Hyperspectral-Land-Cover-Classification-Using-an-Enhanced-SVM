@@ -1,0 +1,63 @@
+{
+  "conversion": "chart_data_snapshot",
+  "converted_chart_count": 4,
+  "converted_charts": [
+    {
+      "chart_part": "ppt/slides/charts/chart1.xml",
+      "owner_slide": 2,
+      "point_count": 12,
+      "series_count": 2,
+      "source_note": "Validation macro-F1 means, results/feedback_2026-12-04/threshold_summary.csv. Five seeds. Fractions converted to percent.",
+      "workbook_part": "ppt/embeddings/chart-data-snapshot-001.xlsx"
+    },
+    {
+      "chart_part": "ppt/slides/charts/chart2.xml",
+      "owner_slide": 3,
+      "point_count": 4,
+      "series_count": 2,
+      "source_note": "Fixed MNF-20 comparison, results/feedback_2026-12-04/summary.csv. Five seeds. Fractions converted to percent.",
+      "workbook_part": "ppt/embeddings/chart-data-snapshot-002.xlsx"
+    },
+    {
+      "chart_part": "ppt/slides/charts/chart3.xml",
+      "owner_slide": 4,
+      "point_count": 2,
+      "series_count": 1,
+      "source_note": "FRSS-SVM test macro-F1, results/spatial_block_2026-11-05/comparison.csv. Five seeds.",
+      "workbook_part": "ppt/embeddings/chart-data-snapshot-003.xlsx"
+    },
+    {
+      "chart_part": "ppt/slides/charts/chart4.xml",
+      "owner_slide": 5,
+      "point_count": 4,
+      "series_count": 2,
+      "source_note": "FRSS-SVM mean class precision and recall, report/evidence/per_class_summary.csv. Five random-pixel splits.",
+      "workbook_part": "ppt/embeddings/chart-data-snapshot-004.xlsx"
+    }
+  ],
+  "detected_chart_owner_slides": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "experimental": true,
+  "input_sha256": "68a32c3e8a00d40bc858a72357572f24fa126e221902f8d288c7e9a81641c349",
+  "new_formulas_describe_snapshot_only": true,
+  "output_bytes": 56152,
+  "output_sha256": "68ab7fa4a4290faa960fbd3f0fb0f841fc9d001aecb5977c2730ba953e210f39",
+  "portable_chart_validation_passed": true,
+  "portable_validated_owner_slides": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "preserved_existing_workbook_chart_count": 0,
+  "preserved_existing_workbook_charts": [],
+  "schema_version": "experimental.literal-chart-workbook-snapshot.v1",
+  "source_formula_required_slides": [],
+  "source_formulas_preserved": false,
+  "source_workbook_preserved": false,
+  "source_workbook_required_slides": []
+}

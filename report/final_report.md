@@ -1,297 +1,245 @@
-# Spectral–Spatial Feature Selection for Hyperspectral Land-Cover Classification Using an Enhanced SVM
+# Spectral-Spatial Feature Selection for Hyperspectral Land-Cover Classification Using an Enhanced SVM
 
-**Pattern Recognition semester project — deadline: 5 November 2026.**
+Himanshu Sinha (S20240020290)<br/>Ghule Yash Mahesh (S20240020288)<br/>Pattern Recognition, Monsoon 2026
 
-**Himanshu Sinha — S20240020290**
+**Abstract—** This project studies how spectral compression and local spatial statistics affect land-cover classification on WHU-Hi-LongKou. Fisher scores rank the 270 spectral bands, and an absolute-correlation threshold removes redundant inputs. An RBF support vector machine uses either the retained bands or those bands with 3 × 3 local means and standard deviations. The original threshold of 0.95 retained six bands in the random-pixel experiments. The revised study varies six thresholds, compares MNF-20 with and without the same spatial features, and evaluates buffered spatial blocks and a contiguous row holdout. Over five seeds, the original spatial feature model obtains 92.94 ± 0.48% test macro-F1 under random-pixel splitting and 87.70 ± 3.04% under buffered blocks, a 5.24 percentage-point decrease. With a fixed 20-component MNF representation, buffered-block macro-F1 is 91.67 ± 2.32% without spatial statistics and 94.45 ± 2.85% with them. Confusion counts explain the low precision of narrow-leaf soybean and mixed weed. These are same-scene measurements; neither split variability nor the observed score differences establish performance on a new geographic scene.
 
-**Ghule Yash Mahesh — S20240020288**
+**Index Terms—** Hyperspectral classification, band selection, Fisher score, minimum noise fraction, spatial validation, support vector machine.
 
-**Execution status:** all seven methods completed on all five predeclared seeds under both the original random-pixel protocol and, after a code review found that the pixel protocol let test and validation 3×3 feature windows overlap the training footprint, a corrected spatial-block protocol (35 evaluations and 155 candidate fits per protocol; both independent audits report PASS). Section 7 and Section 11 describe the leakage and its fix; Section 13 reports both protocols' measured results.
+## I. INTRODUCTION
 
-## 1. Abstract
+A hyperspectral image records a spectrum at each pixel. Adjacent wavelengths can carry similar information, so supplying every band to a classifier may be unnecessary. Removing too many bands can also discard differences needed to separate crops. Local image statistics offer another source of information, but neighbouring training and test pixels may then share measurements. The project examines both the feature trade-off and the evaluation conditions under which an apparent improvement occurs.
 
-This study evaluates classical spectral and spatial features for nine-class land-cover recognition on WHU-Hi-LongKou (550 × 400 pixels, 270 bands). Fisher ranking and strict correlation pruning select bands; local means and standard deviations augment them for an RBF SVM (FRSS-SVM). Seven methods share stratified 70/15/15 partitions, with 9,000 capped training pixels and 30,682 held-out test pixels per seed. Validation macro-F1 selects hyperparameters. Across five seeds under the original random-pixel protocol, FRSS-SVM achieves 97.131 ± 0.201% accuracy and 92.936 ± 0.476% macro-F1. A subsequent code review found that this protocol's test and validation 3×3 local-feature windows overlapped the training footprint for roughly 46% of held-out pixels (Section 7). A corrected spatial-block protocol with disjoint, buffered feature footprints and class-coverage-constrained block assignment was implemented, tested and rerun on all five seeds: FRSS-SVM there achieves 96.189 ± 1.144% accuracy and 87.695 ± 3.042% macro-F1, a 5.241-point macro-F1 decrease attributable to the stricter, leakage-free evaluation (Section 11, Section 13). MNF-SVM has the highest mean macro-F1 under both protocols. Reported variability is sample SD across splits, not independent-scene uncertainty, and the spatial-block protocol remains a same-scene evaluation rather than an independent geographic test.
+WHU-Hi provides UAV imagery with detailed agricultural classes [1], [2]. SVM classification and random forests are established methods [3], [5]; the contribution here is an evaluated combination of feature selection and spatial statistics. The term “enhanced SVM” in the project title refers to its inputs. The SVM objective and solver are unchanged.
 
-## 2. Introduction and motivation
+## II. DATA AND STUDY QUESTIONS
 
-Crop mapping can support agricultural inventories and land-use assessment. A hyperspectral pixel contains many closely spaced spectral measurements, which may help distinguish crops but can also be redundant. Spatial context may reduce local ambiguity at the cost of smoothing boundaries. This project examines that trade-off with interpretable feature selection and classical classifiers, avoiding reliance on a GPU.
+The LongKou cube has 550 × 400 pixels and 270 bands. Its label image contains 204,542 labelled pixels in nine classes; 15,458 background pixels are excluded. Both MAT files were checked for dimensions, finite values and agreement with the official class counts [2]. The questions are whether relaxing correlation pruning helps, whether spatial statistics also help MNF-20, and how geographically separated evaluation changes the interpretation of accuracy.
 
-## 3. Problem statement
+<!-- pagebreak -->
 
-Given a cube X ∈ R^(H×W×B), predict one of nine classes for each labelled pixel. The scene's label 0 denotes unlabelled background and is excluded from learning and evaluation. The task is supervised multiclass classification of an agricultural scene, rather than inference on an independently acquired geographic region.
+## III. FEATURE CONSTRUCTION AND MODEL SELECTION
 
-## 4. Objectives and research questions
+**A. Fisher ranking and correlation pruning.** For each band j, the score is the between-class sum of squares divided by the within-class sum of squares, computed on the capped training set:
 
-1. Does supervised, redundancy-aware band selection preserve classification quality with fewer inputs?
-2. Do local means and standard deviations improve per-class recognition relative to spectral-only features?
-3. How do selected bands compare with PCA and noise-adjusted components under a shared training budget?
-4. What accuracy, feature-size and runtime trade-offs arise between SVM and Random Forest?
+F<sub>j</sub> = [Σ<sub>c</sub> n<sub>c</sub>(μ<sub>cj</sub> − μ<sub>j</sub>)²] / [Σ<sub>c</sub> n<sub>c</sub>σ²<sub>cj</sub> + 10<sup>−12</sup>].
 
-These questions are assessed using the held-out results in Sections 13-16; improvements are not assumed.
+Bands are visited in descending score order. A nonconstant band is accepted only when its absolute Pearson correlation with every earlier accepted band is at most τ. The revised sweep fixes τ in {0.80, 0.90, 0.95, 0.98, 0.99, 0.995} before scoring. It uses the entire retained set at each threshold. Selected-only SVM has k inputs; FRSS-SVM concatenates the raw values, local means and population standard deviations, giving 3k inputs. The window is 3 × 3 with reflected image borders.
 
-## 5. Related work
+**B. PCA and MNF.** PCA retains high-variance directions of standardized training spectra. MNF uses an estimated noise covariance C<sub>n</sub> and solves C<sub>x</sub>v = λC<sub>n</sub>v [4]. Differences (x<sub>p</sub> − x<sub>q</sub>)/√2 from horizontally or vertically adjacent capped training pixels estimate noise. Both endpoints must be in training. A trace-scaled ridge of 0.001 stabilizes C<sub>n</sub>; at least 300 pairs are required. Components are ordered by descending eigenvalue. Signal changes across field edges can contaminate this noise estimate.
 
-Hu et al. introduce WHU-Hi as a benchmark for detailed crop recognition using UAV imagery [1]. The official resource page supplies scene and class metadata [2]. Their published scores are not directly comparable with this project's split and are not reused as our findings.
+The added matched comparison keeps exactly 20 MNF components. Their local means and standard deviations produce 60 inputs for MNF-20 + spatial. The fitted spectral transform is identical within each pair. Scaling of components and spatial features uses training rows only. Applying a fitted transform to the image does not refit it on held-out measurements.
 
-Chang and Lin describe LIBSVM's support-vector classifiers and multiclass implementation [3]. We use the scikit-learn SVC interface to that classical solver. Green et al. develop a noise-aware image transformation [4]; our implementation follows the noise-whitening/generalized-eigenproblem interpretation rather than renaming ordinary PCA. Breiman's Random Forest combines randomized tree predictors [5], providing an alternative nonlinear classifier. The proposed contribution is an evaluated combination of established tools, not invention of Fisher ranking, local statistics or SVM.
+**C. Classifiers and training budget.** All SVM comparisons use an RBF kernel and the grid C in {1, 10}, γ in {scale, 0.01}. Validation macro-F1 chooses parameters. Ties retain the first candidate; the winning fitted model scores test pixels without a train-plus-validation refit. A common random subset of at most 1,000 pixels per class fits every candidate within a split. The five seeds are 7, 19, 42, 73 and 101. The random-forest baseline uses 100 or 200 trees, depth at most 24 and minimum leaf size 2 [5].
 
-## 6. Dataset and measured distribution
+## IV. EVALUATION PROTOCOLS
 
-The official LongKou MAT files were downloaded from the publisher's ZIP and checked for size and CRC integrity. Actual variable inspection found a 550×400×270 cube, a 550×400 label map and the counts below, matching the official class table [2]. There are 15,458 background and 204,542 labelled pixels. Thus the dataset exceeds 10 attributes, 1,000 instances and 3 classes.
+TABLE I. SPLIT DEFINITIONS
 
-| ID | Class | Observed labelled pixels |
-|---:|---|---:|
-| 1 | Corn | 34,511 |
-| 2 | Cotton | 8,374 |
-| 3 | Sesame | 3,031 |
-| 4 | Broad-leaf soybean | 63,212 |
-| 5 | Narrow-leaf soybean | 4,151 |
-| 6 | Rice | 11,854 |
-| 7 | Water | 67,056 |
-| 8 | Roads and houses | 7,124 |
-| 9 | Mixed weed | 5,229 |
+| Protocol | Training / validation / test design |
 
-The minimum class is much smaller than the maximum, so macro-F1 and class-wise recall complement overall accuracy. No wavelength calibration vector is assumed by the code; spectral plots label band indices. See `data/DATASET_VALIDATION.json` and `data/DOWNLOAD_PROVENANCE.json` for inspection and hashes.
+| --- | --- |
 
-## 7. Preprocessing and leakage prevention
+| Random pixels | Stratified 70% / 15% / 15%; neighbouring feature windows can overlap. |
 
-Pixel splits are stratified 70% training, 15% validation and 15% test, with seeds 7, 19, 42, 73 and 101. The common training pool is capped at 1,000 pixels per class for E1–E6, once per seed. Every fitted mean, standard deviation, Fisher score, correlation, PCA covariance and MNF covariance uses this capped set only. E0 uses original training-pool class proportions to provide the correct majority reference. All actual indices and class counts are persisted at execution time.
+| Buffered blocks | 40 × 40 blocks assigned 70% / 15% / 15% by block count, with two-pixel erosion on each partition side. |
 
-Validation labels select configurations; the test set is scored after selection. The winning model is retained without a train+validation refit. Scaling does not use full-scene statistics. Full-scene class spectra and colour stretches are descriptive figures only and do not feed learning. Local statistics use measurements, never labels; random-pixel neighbourhoods can nevertheless share measurements across splits, so this protocol is explicitly transductive and geographically optimistic.
+| Row holdout | Top 70% of rows for development, bottom 30% for test. A fixed 15% of top-region blocks provides validation; all supports are buffered. |
 
-**Spatial leakage found and corrected.** A later code review reconstructed the random-pixel splits and checked, pixel by pixel, whether each held-out 3×3 feature window overlapped a training pixel's 3×3 window. It did for 45.8-46.3% of validation and test pixels across all five seeds (`results/spatial_block_2026-11-05/historical_overlap_diagnostic.json`); the local mean/std features used by E5/E6 therefore partly reused training-set measurements when scoring held-out pixels. No label information leaked and no classifier saw test rows during fitting, but the spatial features were not as independent of the training set as a geographic generalization claim would require. The fix, now the default protocol (`spatial_block` in `config/config.json`), assigns whole 40×40-pixel blocks to train/validation/test and eroded every partition boundary with a **square** structuring element — the previous implementation used scipy's default cross-shaped erosion, which does not remove diagonal 3×3 overlap at block corners. A runtime check (`assert_spatial_separation`) dilates every partition's occupied pixels by the full feature window and asserts pairwise disjointness, including diagonals, over the entire training pool before any model is fitted. Because unconstrained block sampling could still drop a class from a partition (as it did for three seeds in the original infeasibility preflight, Section 11), block permutations are now resampled deterministically, using only label coverage counts, never spectra or scores, until every class has at least 20 labelled pixels in every partition or 1,000 attempts are exhausted; the accepted attempt number and block IDs are recorded for audit. All five original seeds and all nine classes are preserved. New regression tests (`tests/test_spatial_isolation.py`) cover diagonal-overlap rejection, the sufficiency of a one-pixel buffer, infeasible-coverage and invalid-buffer failures, and that no training-only statistic (scaler, Fisher score, correlation order, PCA/MNF component, or spatial feature) changes when held-out supports and labels are changed.
+Buffered-block assignment accepts the first seeded permutation with at least 20 labelled pixels of every class in each partition, within 1,000 attempts. This uses labels for coverage, not test scores. Runtime dilation checks verify that complete 3 × 3 supports are disjoint. The row holdout does not retry assignments for class coverage. Accuracy is the fraction correct; macro-F1 averages class F1 scores with zero division set to zero. Tables show mean ± sample SD (ddof = 1) across five seeds. Repeated splits of one scene are not independent scenes.
 
-## 8. Mathematical formulation
+<!-- pagebreak -->
 
-For band j, with class size n_c, class mean μ_cj, population variance σ²_cj and global training mean μ_j:
+## V. ORIGINAL BASELINES UNDER SPATIAL SEPARATION
 
-F_j = [Σ_c n_c(μ_cj − μ_j)²] / [Σ_c n_c σ²_cj + ε].
+Table II preserves the earlier measured runs as the baseline. PCA and MNF originally chose between 20 and 50 components on validation. Selected-band methods used τ = 0.95. The later fixed-MNF-20 experiment in Section VII removes that component-count choice from its paired spatial comparison.
 
-The implementation uses ε=10⁻¹² and population within-class variances. Bands are ranked descending, then greedily retained if their absolute training Pearson correlation with every previously retained band is ≤0.95. Constant bands are excluded. Strictly pruned sets are never padded with redundant bands.
+TABLE II. TEST MACRO-F1 (%) ACROSS FIVE SEEDS
 
-PCA diagonalizes the covariance of training-standardized inputs and retains the largest-variance directions. The maximum eligible component count is decomposed once; smaller prefixes are reused. Component outputs are rescaled using training statistics before SVM fitting.
+| Method | Random pixels | Buffered blocks | Change (pp) |
 
-For MNF, training-neighbour differences d_pq=(x_p−x_q)/√2 estimate noise under independent equal-covariance noise and locally smooth signal. Both endpoints belong to the capped training set. Differences are expressed in training-standardized units. With S_n=cov(d), use C_n=S_n+α max(tr(S_n)/B, machine epsilon)I, α=0.001. Solve C_x v=λ C_n v, normalize vᵀC_n v=1 and sort λ descending. This is noise whitening followed by PCA in the whitened space; large λ identifies high total-to-noise variance. At least 300 eligible pairs are required and at most 20,000 are sampled with the recorded seed. Too few pairs stop E3 clearly. This estimator can confound signal edges with sensor noise and does not constitute instrument-specific noise calibration [4].
+| --- | --- | --- | --- |
 
-For binary SVM subproblems, the soft-margin objective is ½||w||²+CΣ_i ξ_i subject to y_i(wᵀφ(x_i)+b)≥1−ξ_i and ξ_i≥0. The RBF kernel is K(x,x′)=exp(−γ||x−x′||²); LIBSVM combines binary subproblems for multiclass prediction [3]. Random Forest predicts through an ensemble of randomized classification trees [5].
+| Majority | 5.49 ± 0.00 | 5.02 ± 0.73 | -0.47 |
 
-## 9. Proposed FRSS-SVM
+| All-band SVM | 93.24 ± 0.36 | 87.55 ± 1.83 | -5.69 |
 
-For each selected band, compute a 3×3 reflected-border local mean m and population standard deviation s. Concatenate z=[x,m,s], giving 3k features for k bands. In the completed run, strict correlation pruning retained six bands in every seed, producing 18 classifier inputs. Statistics are computed only for selected bands. Variance uses double-precision accumulation with roundoff negatives clamped to zero before square roots. Train-only scaling precedes the same RBF-SVM family used in the principal baseline.
+| PCA-SVM | 94.03 ± 0.44 | 88.48 ± 1.46 | -5.54 |
 
-## 10. Experimental setup and hyperparameters
+| MNF-SVM | 96.67 ± 0.36 | 91.59 ± 2.43 | -5.08 |
 
-| Method | Nominal feature candidates | Model candidates |
-|---|---|---|
-| E0 | Majority prior, no informative features | Dummy most frequent |
-| E1 | All bands | RBF SVM |
-| E2 | PCA: 20, 50 components | RBF SVM |
-| E3 | MNF: 20, 50 components | RBF SVM |
-| E4 | 15, 30, 45, 60 selected bands | RBF SVM |
-| E5 | Selected bands with mean/std: 45, 90, 135, 180 features | RBF SVM |
-| E6 | Same spatial feature candidate family | RF: 100, 200 trees |
+| Selected SVM | 77.95 ± 0.41 | 72.48 ± 2.56 | -5.47 |
 
-SVM uses C={1,10}, γ={scale,0.01}; RF uses depth≤24 and leaf size≥2. All searches maximize validation macro-F1, with deterministic ties favoring earlier smaller counts. Infeasible dimensions are skipped. If no requested band count survives strict pruning, the entire nonempty pruned set is the predeclared fallback. This occurred in all five seeds: E4 used six bands, and E5/E6 used those six bands with means and standard deviations, for 18 features. An optional linear SVM is disabled by default.
+| FRSS-SVM | 92.94 ± 0.48 | 87.70 ± 3.04 | -5.24 |
 
-The predeclared upper budget is 305 candidate fits. Strict feature feasibility reduced the actual search to 155 fits, all completed. A 256-MB SVM cache and 4,096-row prediction batches constrain resources. Four bounded workers predict independent batches; classifier fitting and BLAS remain at one thread. Serial/parallel prediction equality was regression tested. The measured environment is Windows, Python 3.12.5, Intel Core i5-12450H, approximately 16 GB RAM; GPU acceleration was not used. Exact dependencies, the run fingerprint, dataset hashes and configuration are preserved in report/evidence/manifest.json and requirements-windows-lock.txt. The fingerprint incorporates source bytes; the manifest does not list individual source-file hashes. The earlier macOS environment in requirements-lock.txt is a separate implementation environment.
+| Spatial RF | 89.25 ± 0.19 | 83.91 ± 3.67 | -5.35 |
 
-## 11. Spatial-block protocol: leakage correction and completed evaluation
+![Fig. 1. Same-scene protocol comparison. Error bars show sample SD across five seeds. Different protocols contain different held-out pixels.](figures/final/protocol_comparison.png)
 
-The block protocol is now the default and was completed on all five seeds after the coverage-constrained fix described in Section 7 (`results/spatial_block_2026-11-05/`). An initial, unconstrained version of this protocol had failed class coverage on three seeds (`report/evidence/protocol_feasibility.json`) and trained no classifiers; that historical infeasibility record is preserved unchanged. The corrected version uses 40×40 pixel blocks at the original 70/15/15 fractions, square two-pixel erosion on every partition boundary (one pixel would suffice for 3×3 windows; two pixels are kept as a conservative margin), and a first-feasible seeded block permutation requiring at least 20 labelled pixels of every class in every partition, accepted within 1,000 attempts. This conditions only on the label map for coverage, never on spectra or validation/test scores, and preserves all five original seeds and nine classes. Pairwise disjointness of the full 3×3 feature footprints, including diagonals, is checked over the entire training pool before fitting. Standardization, Fisher ranking, correlation pruning, PCA, MNF and component scaling are refit per seed using only the capped training rows of that seed's spatial split; model selection still uses validation macro-F1 alone and the test set is scored once, after selection, exactly as in Section 10.
+FRSS-SVM accuracy changes from 97.13 ± 0.20% to 96.19 ± 1.14%. Its macro-F1 falls by 5.24 points, while MNF-SVM remains the highest-scoring original baseline. The original selected-only model loses substantial accuracy at six bands; adding local statistics recovers much of that loss. Under random-pixel splitting, E5 minus E4 is +14.99 ± 0.25 macro-F1 points. E5 minus all-band SVM is −0.31 ± 0.75 points, so the original spatial model did not improve macro-F1 over the all-band baseline.
 
-This remains a same-scene block evaluation: interspersed blocks from one scene are not an independent scene, the two-pixel buffer is a conservative choice rather than an estimated spatial-autocorrelation range, and test labels still inform split design (for coverage only) and final scoring, so it is not a blind geographic deployment test. Coverage constraints and buffer exclusions change the realized class proportions and held-out pixel counts per seed (Section 13). Measured results, the historical-overlap diagnostic, and these limitations are detailed in `results/spatial_block_2026-11-05/comparison.md` and `results/spatial_block_2026-11-05/review.md`.
+A saved overlap diagnostic found that about 46% of validation/test feature windows in the random-pixel runs intersected training feature windows. Buffered blocks remove this direct support overlap. The score differences also reflect changed class proportions and test locations, so they do not measure the causal effect of leakage alone. The random-pixel score is an optimistic same-scene comparison, not a proven numerical upper bound.
 
-## 12. Evaluation metrics
+<!-- pagebreak -->
 
-Overall accuracy is correct predictions divided by test pixels. Class precision is TP/(TP+FP), recall TP/(TP+FN), and F1 their harmonic mean. Macro metrics give equal weight to the fixed nine-class ordering. Undefined ratios become zero consistently. Raw and row-normalized confusion matrices use true rows and predicted columns. Five-run means and sample SD (denominator n−1) are computed from saved measurements; a single run has undefined SD. Completion flags expose missing seeds.
+## VI. FEEDBACK 1: CORRELATION-THRESHOLD SENSITIVITY
 
+The instructor noted that τ = 0.95 kept only six bands. The revised experiment evaluates the six prespecified thresholds on the same buffered-block splits and training subsets. Each threshold receives the same four SVM parameter candidates. Figure 2 plots the best validation macro-F1 at each threshold and the retained-band count. Error bars describe variation across the five splits; they are not confidence intervals.
 
+![Fig. 2. Threshold sensitivity on validation pixels. Left: macro-F1 for spectral-only and spatial features. Right: mean retained bands; labels show the observed count or range.](figures/final/threshold_sweep.png)
 
+TABLE III. THRESHOLD SWEEP: VALIDATION MACRO-F1 (%)
 
+| τ | Retained bands | Selected only | With spatial |
 
+| --- | --- | --- | --- |
 
+| 0.8 | 2-3 | 65.46 ± 7.11 | 83.06 ± 7.08 |
 
-## 13. Measured test results
+| 0.9 | 4 | 70.38 ± 6.08 | 88.17 ± 4.70 |
 
+| 0.95 | 6-7 | 74.62 ± 6.10 | 89.15 ± 4.79 |
 
-Accuracy and macro-F1 are percentages; ± denotes sample SD over seeds 7, 19, 42, 73 and 101. Every method used the same test split within a seed.
+| 0.98 | 11-14 | 82.41 ± 5.43 | 91.95 ± 3.72 |
 
+| 0.99 | 25-32 | 85.52 ± 5.06 | 93.14 ± 3.50 |
 
-| Method | Accuracy (%) | Macro-F1 (%) | Features (mean) | Runs |
-|---|---|---|---|---|
-| E0 Majority | 32.785 ± 0.000 | 5.487 ± 0.000 | 1.0 | 5/5 |
-| E1 Full-spectrum SVM | 96.967 ± 0.189 | 93.243 ± 0.362 | 270.0 | 5/5 |
-| E2 PCA-SVM | 97.200 ± 0.263 | 94.026 ± 0.444 | 50.0 | 5/5 |
-| E3 MNF-SVM | 98.384 ± 0.270 | 96.665 ± 0.365 | 20.0 | 5/5 |
-| E4 Selected-band SVM | 89.825 ± 0.290 | 77.947 ± 0.414 | 6.0 | 5/5 |
-| E5 FRSS-SVM | 97.131 ± 0.201 | 92.936 ± 0.476 | 18.0 | 5/5 |
-| E6 Spatial Random Forest | 95.353 ± 0.148 | 89.254 ± 0.188 | 18.0 | 5/5 |
+| 0.995 | 51-53 | 85.53 ± 5.16 | 93.04 ± 3.40 |
 
+Validation selects thresholds 0.995, 0.99, 0.99, 0.99, 0.995 for selected-only SVM in seed order 7, 19, 42, 73, 101. Its resulting held-out macro-F1 is 82.94 ± 1.43%.
 
-The highest mean macro-F1 is MNF-SVM (96.665%). FRSS-SVM differs from the full-spectrum SVM by +0.164 accuracy points and -0.307 macro-F1 points. These are descriptive comparisons; no significance test or independent geographic validation is claimed.
+Validation selects thresholds 0.99, 0.995, 0.99, 0.99, 0.99 for FRSS-SVM in seed order 7, 19, 42, 73, 101. Its resulting held-out macro-F1 is 91.46 ± 2.17%.
 
+The test set scores only the threshold selected by validation for each method and seed. Thus the curve is a sensitivity analysis on validation, while the test numbers assess the full selection procedure. More retained bands do not automatically imply a better classifier: the score reflects redundancy, class separation and the SVM parameters together. This sweep expands the original search budget and should not be mistaken for a fixed-band causal ablation.
 
-![Figure 1. Five-seed test macro-F1 with sample SD, random-pixel protocol.](figures/macro_f1_comparison.png)
+<!-- pagebreak -->
 
-### Spatial-block corrected results
+## VII. FEEDBACK 2: MNF-20 WITH 3 × 3 SPATIAL FEATURES
 
-The table below is the same evaluation, same seeds, same candidate grid and same cap, run under the corrected spatial-block protocol of Section 11. Delta is spatial minus pixel macro-F1, in percentage points; both independent audits (`scripts/audit_results.py`) report PASS.
+The original report compared spatially enriched selected bands with a spectral-only MNF baseline. The added experiment applies the same spatial idea to MNF itself. Each pair shares the split, training pixels, fitted noise covariance and first 20 components. MNF-20 has 20 classifier inputs; MNF-20 + spatial has 60. Each uses the same validation grid, fitted independently after the representation is fixed.
 
-| Method | Pixel accuracy (%) | Spatial accuracy (%) | Pixel macro-F1 (%) | Spatial macro-F1 (%) | Macro-F1 delta |
-|---|---:|---:|---:|---:|---:|
-| E0 Majority | 32.785 ± 0.000 | 29.360 ± 5.566 | 5.487 ± 0.000 | 5.018 ± 0.729 | -0.468 |
-| E1 Full-spectrum SVM | 96.967 ± 0.189 | 95.832 ± 1.686 | 93.243 ± 0.362 | 87.553 ± 1.828 | -5.691 |
-| E2 PCA-SVM | 97.200 ± 0.263 | 96.084 ± 1.309 | 94.026 ± 0.444 | 88.482 ± 1.461 | -5.545 |
-| E3 MNF-SVM | 98.384 ± 0.270 | 97.438 ± 1.156 | 96.665 ± 0.365 | 91.588 ± 2.433 | -5.077 |
-| E4 Selected-band SVM | 89.825 ± 0.290 | 89.175 ± 2.201 | 77.947 ± 0.414 | 72.480 ± 2.557 | -5.466 |
-| E5 FRSS-SVM | 97.131 ± 0.201 | 96.189 ± 1.144 | 92.936 ± 0.476 | 87.695 ± 3.042 | -5.241 |
-| E6 Spatial Random Forest | 95.353 ± 0.148 | 94.780 ± 1.453 | 89.254 ± 0.188 | 83.907 ± 3.665 | -5.347 |
+TABLE IV. FIXED-COMPONENT MNF COMPARISON (%)
 
-Every method's macro-F1 drops by roughly 5 percentage points once test and validation feature windows are made disjoint from training, consistent with the 45.8-46.3% held-out overlap measured for the pixel protocol (Section 7). The ranking among methods is unchanged: MNF-SVM remains highest and E0 lowest under both protocols. These are descriptive comparisons on different held-out pixels, not a paired per-pixel or causal estimate of leakage inflation; same-scene spatial autocorrelation beyond the two-pixel buffer, label-conditioned block coverage and smaller/varying held-out class counts remain limitations (Section 11, Section 17).
+| Protocol | Representation | Macro-F1 | Accuracy |
 
-![Figure 1b. Five-seed test macro-F1 with sample SD, corrected spatial-block protocol.](figures/spatial_macro_f1_comparison.png)
+| --- | --- | --- | --- |
 
-![Figure 1c. Block layout for seed 7: blue train, orange validation, red test; grey marks background and buffer-eroded pixels.](figures/spatial_split_seed_7.png)
+| Random pixels | MNF-20 | 96.67 ± 0.36 | 98.38 ± 0.27 |
 
-## 14. Per-class performance and confusion
+| Random pixels | MNF-20 + spatial | 98.93 ± 0.12 | 99.48 ± 0.06 |
 
+| Buffered blocks | MNF-20 | 91.67 ± 2.32 | 97.46 ± 1.17 |
 
-The following values are five-seed means in percent. Complete precision, recall, F1 and SD for all seven methods are retained in evidence/per_class_summary.csv.
+| Buffered blocks | MNF-20 + spatial | 94.45 ± 2.85 | 98.46 ± 0.81 |
 
+![Fig. 3. Test macro-F1 for the matched 20-component MNF comparison. Error bars show sample SD; both variants use independently validation-selected SVM parameters.](figures/final/mnf_spatial.png)
 
-| Class | E1 recall | E5 precision | E5 recall | E5 F1 ± SD |
-|---|---|---|---|---|
-| Corn | 99.14 | 99.66 | 98.13 | 98.888 ± 0.271 |
-| Cotton | 96.21 | 93.66 | 96.32 | 94.970 ± 0.393 |
-| Sesame | 98.33 | 80.77 | 98.41 | 88.699 ± 2.013 |
-| Broad-leaf soybean | 92.38 | 99.51 | 93.34 | 96.324 ± 0.255 |
-| Narrow-leaf soybean | 96.30 | 66.57 | 95.43 | 78.417 ± 1.578 |
-| Rice | 99.66 | 99.65 | 99.75 | 99.702 ± 0.103 |
-| Water | 99.92 | 100.00 | 99.95 | 99.975 ± 0.014 |
-| Roads and houses | 95.27 | 94.54 | 97.31 | 95.898 ± 0.354 |
-| Mixed weed | 97.43 | 73.99 | 95.97 | 83.553 ± 1.088 |
+For the random-pixel protocol, the paired change from adding spatial statistics is +2.27 ± 0.28 macro-F1 percentage points. This difference is computed within each seed before averaging.
 
+For the buffered-block protocol, the paired change from adding spatial statistics is +2.78 ± 1.29 macro-F1 percentage points. This difference is computed within each seed before averaging.
 
-The lowest mean E5 precisions are Narrow-leaf soybean: 66.57% precision versus 95.43% recall; Mixed weed: 73.99% precision versus 95.97% recall. High recall does not imply few false positives. Errors from a large class can noticeably lower a smaller class's precision, which helps explain the gap between overall accuracy and macro-F1.
+Local statistics can suppress isolated fluctuations and represent small neighbourhoods. They may also blur class boundaries. The measured paired changes, rather than an assumption that more context is always useful, determine the conclusion. Random-pixel windows share scene measurements across partitions, so the buffered-block result is the more relevant comparison for separated supports. Neither result establishes transfer to another scene, sensor or growing season.
 
+<!-- pagebreak -->
 
+## VIII. FEEDBACK 3: CONTIGUOUS ROW HOLDOUT
 
-The largest pooled directed E5 errors are Broad-leaf soybean → Narrow-leaf soybean (1292 predictions); Broad-leaf soybean → Mixed weed (850 predictions); Broad-leaf soybean → Sesame (489 predictions). These counts pool repeated split evaluations, so a scene pixel can contribute more than once. They are not counts of independent pixels across scenes.
+In addition to the buffered-block evaluation, the revised run uses rows 0–384 as the development region and rows 385–549 as the nominal test region, with zero-based row indices. Two-pixel erosion removes boundary pixels from each partition. Training and validation consist of distinct blocks within the top region. The resulting test set contains 59,241 labelled pixels, fixed across all five seeds; seeds change fitting samples and validation blocks, not the bottom test region.
 
+![Fig. 4. Ground-truth class IDs (Table V) and two spatial protocols for seed 7. Split colours identify labelled partition centres; grey includes exclusions and background.](figures/final/split_maps.png)
 
-![Figure 2. FRSS-SVM held-out confusion matrix for the predeclared display seed 7; annotations are row percentages.](figures/E5_confusion_normalized.png)
+TABLE V. CLASS COVERAGE OF THE ROW HOLDOUT (SEED 7)
 
+| Class | Fitting pixels | Validation pixels | Test pixels |
 
-![Figure 3. Ground truth and FRSS-SVM descriptive map, seed 7. The full map includes training pixels; only held-out predictions determine reported metrics.](figures/E5_comparison.png)
+| --- | --- | --- | --- |
 
+| 1. Corn | 1000 | 3437 | 12598 |
 
-![Figure 4. FRSS-SVM errors on held-out test pixels only, seed 7.](figures/E5_test_errors.png)
+| 2. Cotton | 1000 | 1334 | 0 |
 
+| 3. Sesame | 1000 | 226 | 0 |
 
-## 15. Paired ablation and selected representations
+| 4. Broad-leaf soybean | 1000 | 4560 | 16120 |
 
+| 5. Narrow-leaf soybean | 1000 | 0 | 0 |
 
-Differences are proposed minus baseline, in percentage points. Each pair shares the seed and exact split digest.
+| 6. Rice | 1000 | 18 | 6180 |
 
+| 7. Water | 1000 | 6833 | 20576 |
 
-| Comparison | Accuracy difference ± SD | Macro-F1 difference ± SD |
-|---|---|---|
-| E4-E1 | -7.142 ± 0.463 | -15.297 ± 0.738 |
-| E5-E1 | 0.164 ± 0.330 | -0.307 ± 0.749 |
-| E5-E4 | 7.307 ± 0.198 | 14.990 ± 0.246 |
+| 8. Roads and houses | 1000 | 602 | 2589 |
 
+| 9. Mixed weed | 1000 | 494 | 1178 |
 
-Adding local mean/std features to the selected-band family changes macro-F1 by +14.990 ± 0.246 percentage points. Against the full-spectrum SVM the change is -0.307 points, with 93.33% fewer classifier input features on average. Thus recovery of information lost by aggressive band pruning should be distinguished from improvement over all-band classification.
+With τ = 0.95, FRSS-SVM achieves 97.32 ± 0.41% accuracy and 61.90 ± 0.64% fixed-nine-class macro-F1. Cotton, sesame and narrow-leaf soybean have zero test support. Fixed-nine-class macro-F1 therefore has a ceiling of 66.67% in this split, even with perfect predictions. Averaging only the six classes with test support gives 92.85 ± 0.96%. That six-class number has a different denominator from the main nine-class tables.
 
+The all-class buffered-block comparison provides the reported 5.24-point macro-F1 drop. The contiguous holdout demonstrates a harder change in location but cannot independently test the three absent classes. Some seeded validation regions also lack classes; coverage is recorded without selecting replacement seeds. Its score drop mixes geographic change and class support, and its SD is conditional on one fixed test region.
 
+<!-- pagebreak -->
 
-| Seed | E2 PCA | E3 MNF | E4 bands | E5 features | E6 features |
-|---|---|---|---|---|---|
-| 7 | 50 | 20 | 6 | 18 | 18 |
-| 19 | 50 | 20 | 6 | 18 | 18 |
-| 42 | 50 | 20 | 6 | 18 | 18 |
-| 73 | 50 | 20 | 6 | 18 | 18 |
-| 101 | 50 | 20 | 6 | 18 | 18 |
+## IX. FEEDBACK 4: LOW PRECISION IN TWO CLASSES
 
+Table VI gives the original random-pixel FRSS-SVM class metrics. Narrow-leaf soybean and mixed weed have high recall but lower precision: their predicted regions include substantial numbers of pixels from other classes. Overall accuracy hides this imbalance.
 
-E5/E6 feature counts include raw bands, means and standard deviations, so their band counts are one third of the displayed count. Strict correlation pruning may leave fewer bands than the smallest nominal request; in that case the predeclared fallback uses all retained bands. This is not a post-test hyperparameter change. Every chosen parameter and zero/one-based band index is recorded in evidence/pixel/. E4/E5 searches tune counts independently, so the ablation compares tuned families rather than an enforced fixed-band intervention.
+TABLE VI. ORIGINAL FRSS-SVM CLASS METRICS, MEAN (%)
 
+| Class | Precision | Recall | F1 |
 
-![Figure 5. Training-only Fisher scores and selected bands for FRSS-SVM, seed 7.](figures/E5_fisher.png)
+| --- | --- | --- | --- |
 
+| Corn | 99.66 | 98.13 | 98.89 |
 
-## 16. Runtime and dimensionality
+| Cotton | 93.66 | 96.32 | 94.97 |
 
+| Sesame | 80.77 | 98.41 | 88.70 |
 
-Times are seconds, mean ± sample SD. Selected fit is one winning classifier fit; search includes all candidate fits and validation predictions.
+| Broad-leaf soybean | 99.51 | 93.34 | 96.32 |
 
+| Narrow-leaf soybean | 66.57 | 95.43 | 78.42 |
 
-| Method | Selected fit | Preprocessing | Search | Test prediction |
-|---|---|---|---|---|
-| E0 | 0.028 ± 0.028 | 0.012 ± 0.010 | 0.163 ± 0.215 | 0.110 ± 0.218 |
-| E1 | 5.094 ± 1.461 | 0.184 ± 0.158 | 137.535 ± 46.324 | 17.140 ± 5.372 |
-| E2 | 3.938 ± 1.528 | 1.134 ± 0.635 | 122.777 ± 49.886 | 12.754 ± 6.219 |
-| E3 | 1.505 ± 0.763 | 0.802 ± 0.366 | 73.429 ± 25.890 | 3.620 ± 1.729 |
-| E4 | 1.308 ± 0.373 | 0.266 ± 0.147 | 45.328 ± 18.843 | 5.955 ± 2.645 |
-| E5 | 0.905 ± 0.499 | 0.267 ± 0.143 | 28.835 ± 11.275 | 3.626 ± 1.720 |
-| E6 | 27.876 ± 13.368 | 0.039 ± 0.067 | 200.828 ± 374.086 | 0.903 ± 0.254 |
+| Rice | 99.65 | 99.75 | 99.70 |
 
+| Water | 100.00 | 99.95 | 99.98 |
 
-Caches reuse decompositions and spatial representations. Preprocessing therefore depends on execution order and is not a cold-start benchmark. Test prediction includes batched transformations but excludes reconstruction of the winning spatial cache. Plotting, disk I/O and full-scene maps are excluded. The computer was also used for documentation and verification, so wall times should be treated as practical observations rather than controlled hardware benchmarks.
+| Roads and houses | 94.54 | 97.31 | 95.90 |
 
+| Mixed weed | 73.99 | 95.97 | 83.55 |
 
-## 17. Limitations and threats to validity
+![Fig. 5. Row-normalized confusion matrix pooled over five original random-pixel evaluations. A scene pixel may contribute in more than one split; these are evaluation counts.](figures/final/pooled_confusion.png)
 
+Across five splits, narrow-leaf soybean has 2,968 true positives and 1,493 false positives. Broad-leaf soybean supplies 1,292 (86.54%) of those false positives. Mixed weed has 3,767 true positives and 1,326 false positives, including 850 (64.10%) from broad-leaf soybean and 415 from corn.
 
-Both protocols are same-scene experiments; even the corrected spatial-block protocol evaluates interspersed blocks from one scene, not an independent scene. The random-pixel protocol let held-out 3×3 feature windows overlap the training footprint for roughly 46% of validation/test pixels (Section 7); the spatial-block protocol removes direct window overlap but a two-pixel buffer is a conservative choice, not an estimated spatial-autocorrelation range, so longer-range correlation can still inflate both protocols' accuracy. Training-only fitting prevents statistical-transform leakage under either protocol but does not, by itself, make neighbouring test pixels geographically independent. Block coverage constraints condition on the label map, as stratification does, and change class proportions and held-out counts per seed; test labels inform split design (for coverage only) and final scoring under both protocols, so neither is a blind geographic deployment test. Repeated test sets overlap within a protocol. Five-run SD captures split sensitivity, not independent-scene uncertainty. The nearly balanced training cap alters class priors. Local noise differences may include signal edges; spatial statistics can blur boundaries. The small validation grid may miss useful settings. The proposed method combines established algorithms and does not introduce a new SVM optimization objective.
+Broad-leaf soybean contributes 63,212 scene pixels, versus 4,151 narrow-leaf soybean and 5,229 mixed-weed pixels. A small error rate from this larger class can therefore lower minority-class precision. The balanced training cap changes class priors. Similar crop spectra and boundary smoothing are plausible additional causes, but the current experiments do not isolate them.
 
+<!-- pagebreak -->
 
-## 18. Conclusion
+## X. CONCLUSION AND LIMITATIONS
 
+Aggressive correlation pruning saves inputs but loses discriminative information. The threshold sweep now measures that trade-off rather than relying on the six-band outcome at τ = 0.95. The matched MNF-20 study tests whether the spatial augmentation also benefits a stronger spectral representation. Buffered evaluation lowers the original FRSS-SVM macro-F1 by 5.24 points. The contiguous holdout exposes a separate issue: spatial regions need not contain every class, so class support must accompany a reported macro score.
 
-All 35 method/seed evaluations completed under both protocols and passed independent prediction-based audits. Under the original random-pixel protocol, FRSS-SVM achieved 97.131 ± 0.201% accuracy and 92.936 ± 0.476% macro-F1, -0.307 points from the full-spectrum SVM while using 18.0 features on average versus 270. A code review then found that protocol's held-out feature windows overlapped the training footprint for roughly 46% of pixels; the corrected spatial-block protocol (Section 11), with disjoint buffered footprints and class-coverage-constrained block assignment, lowers FRSS-SVM to 96.189 ± 1.144% accuracy and 87.695 ± 3.042% macro-F1, a 5.241-point macro-F1 decrease consistent with the measured overlap. MNF-SVM has the highest mean macro-F1 under both protocols, and method rankings are unchanged. The original random-pixel results should be read as an upper bound inflated by shared spatial measurements, not as the project's primary estimate; the spatial-block results are the more defensible same-scene estimate, though still not an independent-geographic one. Future work should use an independent scene or geographically contiguous holdout blocks, and compare matched-band spatial ablations.
+All experiments concern one image. Buffered blocks remove overlapping 3 × 3 supports but cannot remove longer-range spatial autocorrelation. Coverage-constrained block assignment conditions on the label map. Repeated split SD is not uncertainty across independent scenes, and the row test region is identical across seeds. The compact hyperparameter grid and approximate neighbour-based noise estimate further limit interpretation. The expanded threshold search changes the tuning budget. Future work should use independently acquired scenes and assess class-prior calibration and boundary errors explicitly.
 
+## XI. REPRODUCIBILITY
 
-## 19. Verified references
+The standalone notebook embeds its implementation and runs a one-seed demonstration without input prompts. It loads the bundled LongKou files, or downloads them from the official source if absent. Missing dependencies install automatically; a prepared environment and bundled data avoid network access. The notebook labels the demonstration separately from the five-seed report and exposes full reproduction functions. Saved predictions, split indices, candidate scores, source/data fingerprints and an independent audit accompany the full runs. Historical results and the new feedback study remain separate.
 
-1. X. Hu, Y. Zhong, C. Luo and X. Wang. *WHU-Hi: UAV-borne hyperspectral with high spatial resolution (H2) benchmark datasets for hyperspectral image classification*. arXiv:2012.13920, version 2, 2021. [Author preprint](https://arxiv.org/abs/2012.13920).
-2. Wuhan University RSIDEA. *WHU-Hi resource sharing*. [Official dataset and class table](https://rsidea.whu.edu.cn/e-resource_WHUHi_sharing.htm), checked 29 October 2026.
-3. C.-C. Chang and C.-J. Lin. *LIBSVM: A Library for Support Vector Machines*. ACM Transactions on Intelligent Systems and Technology, 2011. [Author-maintained paper, updated 2022](https://www.csie.ntu.edu.tw/~cjlin/papers/libsvm.pdf).
-4. A. A. Green, M. Berman, P. Switzer and M. D. Craig. *A Transformation for Ordering Multispectral Data in Terms of Image Quality with Implications for Noise Removal*. IEEE Transactions on Geoscience and Remote Sensing, 1988. [Publisher record, DOI 10.1109/36.3001](https://doi.org/10.1109/36.3001); [indexed original paper scan](https://citeseerx.ist.psu.edu/document?doi=6ae00ebd3a91c0667c79c39035b5163025bcfcad&repid=rep1&type=pdf). Title/authors/year were verified in the indexed original-paper excerpt; the publisher full text and scan fetch were inaccessible in this environment.
-5. L. Breiman. *Random Forests*. Machine Learning, 2001. [Author-hosted original paper](https://www.stat.berkeley.edu/users/breiman/randomforest2001.pdf).
+Source repository: [github.com/himanshu09120/Spectral-Spatial-Feature-Selection-for-Hyperspectral-Land-Cover-Classification-Using-an-Enhanced-SVM](https://github.com/himanshu09120/Spectral-Spatial-Feature-Selection-for-Hyperspectral-Land-Cover-Classification-Using-an-Enhanced-SVM). The submission archive contains the source used here. A local build does not verify that the remote repository has been updated.
 
-These references establish method origins; the performance reported above comes solely from this project's saved experiments. No unverified DOI or accuracy claim is added.
+## APPENDIX: CONTRIBUTION ALLOCATION
 
+Himanshu Sinha (S20240020290): problem formulation, related work, Fisher/correlation selection, spectral-spatial methodology and interpretation. Ghule Yash Mahesh (S20240020288): dataset validation, evaluation splits, PCA/MNF comparisons, metric audits and reproducibility. The existing project record allocates 50% to each member. This records responsibilities, not independently verified authorship of each file. Both members are responsible for final review and explaining the complete work.
 
+**Assistance disclosure.** AI tools assisted implementation, debugging and preparation of draft text and figures. All performance values in this report come from saved computations. Method and dataset sources are credited below.
 
+## REFERENCES
 
+[1] X. Hu, Y. Zhong, C. Luo, and X. Wang, “WHU-Hi: UAV-borne hyperspectral with high spatial resolution (H2) benchmark datasets for hyperspectral image classification,” arXiv:2012.13920v2, 2021. doi: 10.48550/arXiv.2012.13920.
 
+[2] Wuhan University RSIDEA, “WHU-Hi resource sharing,” accessed Dec. 4, 2026. [Online]. Available: https://rsidea.whu.edu.cn/e-resource_WHUHi_sharing.htm
 
+[3] C.-C. Chang and C.-J. Lin, “LIBSVM: A library for support vector machines,” ACM Trans. Intell. Syst. Technol., vol. 2, no. 3, Art. 27, 2011. Author copy: https://www.csie.ntu.edu.tw/~cjlin/papers/libsvm.pdf
 
-## 20. Contributions and reproducibility appendix
+[4] A. A. Green, M. Berman, P. Switzer, and M. D. Craig, “A transformation for ordering multispectral data in terms of image quality with implications for noise removal,” IEEE Trans. Geosci. Remote Sens., vol. 26, no. 1, pp. 65–74, 1988. doi: 10.1109/36.3001.
 
-
-
- The responsibilities below record that allocation; they do not claim separate commit authorship or independently logged execution by each member. Both members share responsibility for reviewing and explaining the complete submission.
-
-| Team member | Roll number | Share | Allocated responsibilities |
-|---|---|---|---|
-| Himanshu Sinha | S20240020290 | 50% | Problem formulation and related work; Fisher ranking and correlation pruning; spectral/spatial SVM methodology; baseline and ablation interpretation; methodology and discussion sections of the report; joint presentation and final review. |
-| Ghule Yash Mahesh | S20240020288 | 50% | Dataset provenance and validation; train/validation/test protocol and leakage checks; PCA/MNF and Random Forest comparisons; metric auditing, plots and reproducibility; experimental-results and implementation documentation; joint presentation and final review. |
-
-Shared evidence: the implementation modules in `src/`, the regression suite in `tests/` (including the added `test_spatial_isolation.py`), `report/evidence/manifest.json`, the per-seed results and selection audits in `report/evidence/pixel/`, the saved independent `report/evidence/audit.json`, `results/spatial_block_2026-11-05/` and `IMPLEMENTATION_LOG.md`. The completed Windows runs record 35 method/seed evaluations and 155 candidate fits under each of the two protocols (70 evaluations, 310 candidate fits in total). These artifacts establish the recorded project work; they do not establish individual human authorship. The spatial-block correction and rerun are a new research run, completed and audited on 5 November 2026; this report was updated to describe them on 20 November 2026.
-
-
-
-
-Project source: [source repository](https://github.com/himanshu09120/Spectral-Spatial-Feature-Selection-for-Hyperspectral-Land-Cover-Classification-Using-an-Enhanced-SVM). The completed study is preserved in the version-controlled report/evidence and report/figures directories. Local commit history does not establish the current remote publication or submission status.
-
-
-For future reproduction from a prepared Python environment, use `python scripts/download_data.py`, then `python -m src.main --run --allow-training`. In MATLAB, `Main` starts the complete pipeline and displays summary tables and figures. Exact matching completed outputs resume without retraining; source, configuration, dataset or Python/package incompatibility requires a fresh output directory. The committed evidence alone is not a resumable experiment. These are reproduction instructions, not commands executed for the documentation update.
-
-
-Pixel-protocol run fingerprint: `58f8e5ab00fe15cd0179328ae11b7572fce15e3f9eee8fd23e1ddad0142f824b`; spatial-block run fingerprint: `40f3b63fdb3a186516d836633114ee125c51b68ad598ca7a5ab5cd9b8d4b05d6`. The report/evidence bundle retains the manifest, saved independent audit, all per-seed metrics, configuration selections, band indices, class summaries and paired ablations for the original pixel-protocol run; the parallel bundle for the corrected spatial-block run, including its own manifest, metrics, predictions, source snapshot and audit, is in `results/spatial_block_2026-11-05/`. Fitted model files (`.joblib`, ~144 MB) are reproducible from that snapshot and are git-ignored rather than committed, consistent with the pixel-protocol convention of not committing large model/prediction-array binaries. The pixel-protocol bundle is absent from this Mac checkout; the spatial-block metrics/predictions/audit bundle is committed in full. Both independent audits (`scripts/audit_results.py`) report PASS.
-
-`python scripts/finalize_report.py` requires the full original pixel-protocol outputs/ tree and a compatible execution fingerprint to repeat that audit and regenerate the pixel-protocol report text; it does not know about the spatial-block correction and was not run for this update, so the spatial sections above were written by hand from `results/spatial_block_2026-11-05/comparison.md`. `python scripts/audit_results.py --output results/spatial_block_2026-11-05` and `python scripts/compare_spatial_results.py --output results/spatial_block_2026-11-05` repeat the spatial-block audit and recompute its comparison table from saved predictions. `python scripts/render_report.py` requires the Markdown report, committed figures and optional requirements-report.txt dependencies to export the PDF; it does not require model fitting. The checked-in PDF and PowerPoint were regenerated for this update to include the spatial-block correction; the finalizer still does not generate the PowerPoint.
-
-The saved SHA256SUMS.json describes the original Windows export bytes. CRLF-to-LF conversion changes the byte hashes of its 99 text files without changing the recorded metric values; the eight figure hashes are unaffected. The original evidence and checksum record are retained.
+[5] L. Breiman, “Random forests,” Machine Learning, vol. 45, pp. 5–32, 2001. Author copy: https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf

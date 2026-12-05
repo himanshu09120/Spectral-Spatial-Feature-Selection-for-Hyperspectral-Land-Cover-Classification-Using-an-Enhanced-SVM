@@ -1,0 +1,143 @@
+{
+  "protocol": "row_holdout",
+  "seed": 101,
+  "method": "selected_spatial_095",
+  "band_count": 6,
+  "accuracy": 0.97753245218683,
+  "macro_f1": 0.6254517519360392,
+  "confusion_matrix": [
+    [
+      12385,
+      0,
+      2,
+      7,
+      0,
+      34,
+      0,
+      0,
+      170
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      34,
+      0,
+      124,
+      15276,
+      7,
+      0,
+      0,
+      24,
+      655
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0,
+      0,
+      5,
+      5987,
+      73,
+      71,
+      28
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20569,
+      0,
+      7
+    ],
+    [
+      0,
+      19,
+      0,
+      1,
+      9,
+      5,
+      0,
+      2541,
+      14
+    ],
+    [
+      4,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      21,
+      1152
+    ]
+  ],
+  "test_count": 59241,
+  "validation_macro_f1": 0.6167893117490603,
+  "selected_parameters": {
+    "C": 10.0,
+    "gamma": "scale"
+  },
+  "feature_count": 18,
+  "split_digest": "521a3f006a7a4351aedd40ecb9826e62c267644e4277b64e0d5be0017ae58132",
+  "candidates": [
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.6003219941672457,
+      "fit_and_validation_seconds": 8.582499499999813
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.5835478673430773,
+      "fit_and_validation_seconds": 12.665951599999971
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.6167893117490603,
+      "fit_and_validation_seconds": 4.758784500000274
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.6033099751470193,
+      "fit_and_validation_seconds": 6.791939000000184
+    }
+  ]
+}

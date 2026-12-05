@@ -1,0 +1,142 @@
+{
+  "protocol": "spatial_block",
+  "seed": 101,
+  "method": "mnf20_spatial",
+  "accuracy": 0.9702067998597967,
+  "macro_f1": 0.9262998921282013,
+  "confusion_matrix": [
+    [
+      6039,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1040,
+      0,
+      68,
+      275,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      14,
+      1183,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      64,
+      123,
+      0,
+      7885,
+      27,
+      6,
+      0,
+      31,
+      6
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      628,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0,
+      5,
+      0,
+      1334,
+      1,
+      56,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5996,
+      2,
+      5
+    ],
+    [
+      0,
+      0,
+      0,
+      20,
+      1,
+      0,
+      0,
+      533,
+      0
+    ],
+    [
+      26,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      24,
+      274
+    ]
+  ],
+  "test_count": 25677,
+  "validation_macro_f1": 0.9538797165024049,
+  "selected_parameters": {
+    "C": 10.0,
+    "gamma": 0.01
+  },
+  "feature_count": 60,
+  "split_digest": "1b3919017a084c2a91be63aab900cf70723ca9e1635ff7a52db756ccd8c84712",
+  "candidates": [
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9502851108517704,
+      "fit_and_validation_seconds": 13.589428400000088
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9508189439590308,
+      "fit_and_validation_seconds": 12.617924299999686
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9504787212927707,
+      "fit_and_validation_seconds": 14.527451799999653
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9538797165024049,
+      "fit_and_validation_seconds": 12.305680100000245
+    }
+  ]
+}

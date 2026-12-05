@@ -1,0 +1,142 @@
+{
+  "protocol": "pixel",
+  "seed": 73,
+  "method": "mnf20_spatial",
+  "accuracy": 0.9954044716772049,
+  "macro_f1": 0.9896180344855452,
+  "confusion_matrix": [
+    [
+      5171,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    [
+      0,
+      1251,
+      0,
+      2,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      454,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      13,
+      29,
+      2,
+      9382,
+      45,
+      0,
+      0,
+      7,
+      4
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      620,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1777,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      10048,
+      5,
+      5
+    ],
+    [
+      0,
+      2,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1059,
+      7
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      779
+    ]
+  ],
+  "test_count": 30682,
+  "validation_macro_f1": 0.9891046528020762,
+  "selected_parameters": {
+    "C": 10.0,
+    "gamma": 0.01
+  },
+  "feature_count": 60,
+  "split_digest": "2ec4bed0b153bf1d526b45a209a979d782deea93516d6d3a5048779e875cfea3",
+  "candidates": [
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9857822073342164,
+      "fit_and_validation_seconds": 16.811436799999683
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9838535364180745,
+      "fit_and_validation_seconds": 14.23840349999955
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9885151298169819,
+      "fit_and_validation_seconds": 16.041815900000074
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9891046528020762,
+      "fit_and_validation_seconds": 13.151061800000207
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "protocol": "pixel",
+  "seed": 73,
+  "method": "mnf20",
+  "accuracy": 0.9857571214392804,
+  "macro_f1": 0.9693891192703197,
+  "confusion_matrix": [
+    [
+      5126,
+      2,
+      0,
+      20,
+      0,
+      0,
+      0,
+      7,
+      22
+    ],
+    [
+      0,
+      1232,
+      0,
+      8,
+      9,
+      0,
+      0,
+      6,
+      1
+    ],
+    [
+      0,
+      1,
+      451,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      37,
+      108,
+      18,
+      9175,
+      115,
+      0,
+      0,
+      8,
+      21
+    ],
+    [
+      0,
+      6,
+      0,
+      3,
+      612,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1774,
+      0,
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      3,
+      10048,
+      3,
+      4
+    ],
+    [
+      0,
+      5,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1054,
+      8
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      10,
+      773
+    ]
+  ],
+  "test_count": 30682,
+  "validation_macro_f1": 0.9699907710092328,
+  "selected_parameters": {
+    "C": 10.0,
+    "gamma": "scale"
+  },
+  "feature_count": 20,
+  "split_digest": "2ec4bed0b153bf1d526b45a209a979d782deea93516d6d3a5048779e875cfea3",
+  "candidates": [
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9637545726000012,
+      "fit_and_validation_seconds": 13.85936059999949
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9470435770599634,
+      "fit_and_validation_seconds": 14.601146299999527
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9699907710092328,
+      "fit_and_validation_seconds": 11.918746100000135
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.968569606465793,
+      "fit_and_validation_seconds": 7.686726900000394
+    }
+  ]
+}

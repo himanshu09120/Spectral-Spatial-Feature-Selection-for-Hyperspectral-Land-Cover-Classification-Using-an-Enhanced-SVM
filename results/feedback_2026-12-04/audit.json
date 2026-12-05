@@ -1,0 +1,15 @@
+{
+  "recorded_candidate_evaluations": 340,
+  "status": "PASS",
+  "completed_evaluations": 35,
+  "expected_evaluations": 35,
+  "checks": [
+    "data/source/runtime fingerprint",
+    "split reconstruction",
+    "spatial support separation",
+    "MNF training-only pairs",
+    "validation-selected thresholds and SVM parameters",
+    "independent prediction-based OA/F1/confusion"
+  ],
+  "note": "The row holdout has only six classes in test; nine-class and six-class metrics must be distinguished."
+}

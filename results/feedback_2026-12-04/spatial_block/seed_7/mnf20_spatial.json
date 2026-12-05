@@ -1,0 +1,142 @@
+{
+  "protocol": "spatial_block",
+  "seed": 7,
+  "method": "mnf20_spatial",
+  "accuracy": 0.9878763386542736,
+  "macro_f1": 0.9725986812246832,
+  "confusion_matrix": [
+    [
+      4294,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      580,
+      1,
+      0,
+      3,
+      0,
+      0,
+      5,
+      0
+    ],
+    [
+      0,
+      0,
+      643,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      59,
+      3,
+      0,
+      7711,
+      27,
+      0,
+      0,
+      4,
+      6
+    ],
+    [
+      0,
+      13,
+      0,
+      12,
+      677,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2751,
+      0,
+      0,
+      16
+    ],
+    [
+      0,
+      8,
+      0,
+      6,
+      0,
+      4,
+      6478,
+      14,
+      4
+    ],
+    [
+      21,
+      24,
+      0,
+      30,
+      0,
+      0,
+      2,
+      1031,
+      10
+    ],
+    [
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      280
+    ]
+  ],
+  "test_count": 24745,
+  "validation_macro_f1": 0.9828047950202864,
+  "selected_parameters": {
+    "C": 10.0,
+    "gamma": 0.01
+  },
+  "feature_count": 60,
+  "split_digest": "2b88c3ec9521846a235c4cace4926f86db57711005a8aa5df0ddab7a3f747f7b",
+  "candidates": [
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9706940234144962,
+      "fit_and_validation_seconds": 14.528347200001008
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9764395883883606,
+      "fit_and_validation_seconds": 11.90413609999814
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9738358910051562,
+      "fit_and_validation_seconds": 13.312404900003457
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9828047950202864,
+      "fit_and_validation_seconds": 10.541424699997151
+    }
+  ]
+}

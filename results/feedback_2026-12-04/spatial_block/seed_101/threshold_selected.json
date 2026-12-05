@@ -1,0 +1,450 @@
+{
+  "protocol": "spatial_block",
+  "seed": 101,
+  "method": "threshold_selected",
+  "selected_threshold": 0.995,
+  "band_count": 51,
+  "curve": [
+    {
+      "threshold": 0.8,
+      "band_count": 3,
+      "feature_count": 3,
+      "validation_macro_f1": 0.6728813833568629,
+      "bands": [
+        269,
+        143,
+        136
+      ],
+      "candidates": [
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "validation_macro_f1": 0.6518525709049556,
+          "fit_and_validation_seconds": 18.17575130000023
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.01,
+          "validation_macro_f1": 0.5452640589395708,
+          "fit_and_validation_seconds": 26.52181359999986
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "validation_macro_f1": 0.6728813833568629,
+          "fit_and_validation_seconds": 15.839641400000346
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01,
+          "validation_macro_f1": 0.5953104891083728,
+          "fit_and_validation_seconds": 21.170618999999988
+        }
+      ]
+    },
+    {
+      "threshold": 0.9,
+      "band_count": 4,
+      "feature_count": 4,
+      "validation_macro_f1": 0.6866576273639926,
+      "bands": [
+        269,
+        145,
+        140,
+        135
+      ],
+      "candidates": [
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "validation_macro_f1": 0.6592886765205209,
+          "fit_and_validation_seconds": 17.41972749999968
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.01,
+          "validation_macro_f1": 0.5581730181323659,
+          "fit_and_validation_seconds": 27.552133099999992
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "validation_macro_f1": 0.6866576273639926,
+          "fit_and_validation_seconds": 14.76330310000003
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01,
+          "validation_macro_f1": 0.6255575310691741,
+          "fit_and_validation_seconds": 19.417488299999604
+        }
+      ]
+    },
+    {
+      "threshold": 0.95,
+      "band_count": 6,
+      "feature_count": 6,
+      "validation_macro_f1": 0.729354602983404,
+      "bands": [
+        269,
+        147,
+        143,
+        139,
+        135,
+        0
+      ],
+      "candidates": [
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "validation_macro_f1": 0.6883714024539382,
+          "fit_and_validation_seconds": 16.72377920000008
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.01,
+          "validation_macro_f1": 0.5791046533321212,
+          "fit_and_validation_seconds": 25.374760100000003
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "validation_macro_f1": 0.729354602983404,
+          "fit_and_validation_seconds": 13.247120100000302
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01,
+          "validation_macro_f1": 0.6550938844759636,
+          "fit_and_validation_seconds": 19.462471899999855
+        }
+      ]
+    },
+    {
+      "threshold": 0.98,
+      "band_count": 11,
+      "feature_count": 11,
+      "validation_macro_f1": 0.816886632949849,
+      "bands": [
+        269,
+        147,
+        152,
+        144,
+        142,
+        140,
+        138,
+        135,
+        3,
+        59,
+        0
+      ],
+      "candidates": [
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "validation_macro_f1": 0.7523858703698963,
+          "fit_and_validation_seconds": 16.060502400000132
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.01,
+          "validation_macro_f1": 0.637130539704549,
+          "fit_and_validation_seconds": 24.65497800000003
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "validation_macro_f1": 0.816886632949849,
+          "fit_and_validation_seconds": 10.551322199999959
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01,
+          "validation_macro_f1": 0.7505291888238099,
+          "fit_and_validation_seconds": 16.463625500000035
+        }
+      ]
+    },
+    {
+      "threshold": 0.99,
+      "band_count": 25,
+      "feature_count": 25,
+      "validation_macro_f1": 0.8526643345915518,
+      "bands": [
+        269,
+        147,
+        145,
+        150,
+        246,
+        242,
+        243,
+        240,
+        248,
+        229,
+        155,
+        143,
+        141,
+        139,
+        137,
+        135,
+        127,
+        3,
+        1,
+        2,
+        43,
+        5,
+        59,
+        55,
+        0
+      ],
+      "candidates": [
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "validation_macro_f1": 0.7805139468455204,
+          "fit_and_validation_seconds": 16.97899729999972
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.01,
+          "validation_macro_f1": 0.709144880431672,
+          "fit_and_validation_seconds": 23.517038299999967
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "validation_macro_f1": 0.8526643345915518,
+          "fit_and_validation_seconds": 9.833456600000318
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01,
+          "validation_macro_f1": 0.8147711018260885,
+          "fit_and_validation_seconds": 14.855460600000242
+        }
+      ]
+    },
+    {
+      "threshold": 0.995,
+      "band_count": 51,
+      "feature_count": 51,
+      "validation_macro_f1": 0.8561984897352936,
+      "bands": [
+        269,
+        147,
+        149,
+        145,
+        255,
+        253,
+        251,
+        254,
+        252,
+        256,
+        250,
+        247,
+        246,
+        242,
+        249,
+        243,
+        240,
+        152,
+        238,
+        144,
+        244,
+        248,
+        245,
+        241,
+        143,
+        203,
+        157,
+        142,
+        141,
+        140,
+        139,
+        138,
+        137,
+        135,
+        127,
+        3,
+        1,
+        101,
+        2,
+        5,
+        36,
+        4,
+        9,
+        6,
+        7,
+        59,
+        55,
+        65,
+        8,
+        85,
+        0
+      ],
+      "candidates": [
+        {
+          "C": 1.0,
+          "gamma": "scale",
+          "validation_macro_f1": 0.772278961566895,
+          "fit_and_validation_seconds": 20.379939499999637
+        },
+        {
+          "C": 1.0,
+          "gamma": 0.01,
+          "validation_macro_f1": 0.7327982875639178,
+          "fit_and_validation_seconds": 24.39098899999999
+        },
+        {
+          "C": 10.0,
+          "gamma": "scale",
+          "validation_macro_f1": 0.8561984897352936,
+          "fit_and_validation_seconds": 4.361516500000107
+        },
+        {
+          "C": 10.0,
+          "gamma": 0.01,
+          "validation_macro_f1": 0.8391258820423195,
+          "fit_and_validation_seconds": 5.281173700000181
+        }
+      ]
+    }
+  ],
+  "accuracy": 0.918565252950111,
+  "macro_f1": 0.8313005066972333,
+  "confusion_matrix": [
+    [
+      6014,
+      0,
+      0,
+      3,
+      0,
+      20,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      823,
+      3,
+      20,
+      360,
+      0,
+      0,
+      176,
+      4
+    ],
+    [
+      0,
+      52,
+      999,
+      104,
+      23,
+      0,
+      0,
+      0,
+      20
+    ],
+    [
+      143,
+      339,
+      36,
+      7049,
+      425,
+      9,
+      0,
+      100,
+      41
+    ],
+    [
+      0,
+      14,
+      0,
+      0,
+      606,
+      0,
+      0,
+      10,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1349,
+      41,
+      0,
+      11
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      5998,
+      0,
+      1
+    ],
+    [
+      0,
+      32,
+      0,
+      0,
+      48,
+      2,
+      0,
+      468,
+      4
+    ],
+    [
+      14,
+      1,
+      0,
+      0,
+      4,
+      2,
+      0,
+      23,
+      280
+    ]
+  ],
+  "test_count": 25677,
+  "validation_macro_f1": 0.8561984897352936,
+  "selected_parameters": {
+    "C": 10.0,
+    "gamma": "scale"
+  },
+  "feature_count": 51,
+  "split_digest": "1b3919017a084c2a91be63aab900cf70723ca9e1635ff7a52db756ccd8c84712",
+  "candidates": [
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.772278961566895,
+      "fit_and_validation_seconds": 20.379939499999637
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.7327982875639178,
+      "fit_and_validation_seconds": 24.39098899999999
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.8561984897352936,
+      "fit_and_validation_seconds": 4.361516500000107
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.8391258820423195,
+      "fit_and_validation_seconds": 5.281173700000181
+    }
+  ]
+}

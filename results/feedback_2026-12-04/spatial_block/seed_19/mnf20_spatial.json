@@ -1,0 +1,142 @@
+{
+  "protocol": "spatial_block",
+  "seed": 19,
+  "method": "mnf20_spatial",
+  "accuracy": 0.9894831495816717,
+  "macro_f1": 0.9446720230075785,
+  "confusion_matrix": [
+    [
+      6476,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      22
+    ],
+    [
+      0,
+      44,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0
+    ],
+    [
+      0,
+      0,
+      712,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      66,
+      8,
+      0,
+      8061,
+      7,
+      0,
+      0,
+      42,
+      48
+    ],
+    [
+      0,
+      2,
+      0,
+      21,
+      810,
+      0,
+      0,
+      3,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1077,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6892,
+      6,
+      2
+    ],
+    [
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      951,
+      4
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      11,
+      286
+    ]
+  ],
+  "test_count": 25578,
+  "validation_macro_f1": 0.9381203354249769,
+  "selected_parameters": {
+    "C": 1.0,
+    "gamma": "scale"
+  },
+  "feature_count": 60,
+  "split_digest": "0167f898b96574603e39c6ccbcff35259fd82c7e98968f43fd3d653780312440",
+  "candidates": [
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9381203354249769,
+      "fit_and_validation_seconds": 17.264220900000055
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9373340137062967,
+      "fit_and_validation_seconds": 15.720242800000051
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9356926348129065,
+      "fit_and_validation_seconds": 15.992561800000203
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.937360875837953,
+      "fit_and_validation_seconds": 12.321973900000103
+    }
+  ]
+}

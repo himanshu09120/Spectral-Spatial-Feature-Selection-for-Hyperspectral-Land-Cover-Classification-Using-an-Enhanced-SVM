@@ -10,3 +10,7 @@ results/*/models/
 *.part
 *.zip
 tmp/
+
+.venv-final/
+FRSS_notebook_work/
+submission/

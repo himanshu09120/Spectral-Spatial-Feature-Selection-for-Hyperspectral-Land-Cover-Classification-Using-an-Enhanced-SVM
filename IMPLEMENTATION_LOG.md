@@ -1,3 +1,22 @@
+## 5 December 2026 - final feedback deliverables completed
+
+The latest instructor notice supersedes the earlier deadline: 5 December, 11:55 pm. The user authorized updating all three deliverables: a single-column IEEE-style report of at most 10 pages, a standalone notebook with no input prompts, and a short feedback-response PowerPoint.
+
+- Added `src/feedback.py` and the prespecified `config/feedback.json`: five seeds, six thresholds (0.80 through 0.995), matched MNF-20/60-feature comparisons, and a buffered top/bottom holdout. Validation selects thresholds and SVM parameters; test scores do not tune them.
+- The bottom 30% region contains no cotton, sesame or narrow-leaf soybean. The report gives both nine-class (61.90 +/- 0.64%) and six-present-class (92.85 +/- 0.96%) macro-F1, with coverage and limitations. These denominators are not interchangeable.
+- A fresh Python 3.11 environment in `.venv-final` replaces the unusable local Python 3.12 launcher for this work. Exact research package versions are in `requirements-feedback-lock.txt`.
+- All 29 regression tests passed. Independent historical metric recomputation passed for 70 evaluations across both protocols. The original strict historical fingerprint check fails under the updated source/runtime; historical fingerprints remain unchanged.
+- An initial parallel execution caused memory pressure and a notebook MemoryError. Completed evaluations were retained. The full study resumed with a bounded seed-101 worker, separate temporary output and no overwrite of existing seed folders. Removing the notebook's duplicate cube allocation allowed a clean-folder run of all 19 cells with five real demo evaluations. The latest notebook was subsequently executed again with the full-study summary and two embedded PNG plots: all nine code cells completed without errors. This final repeat reused fingerprint-matched demo results from the earlier successful execution.
+- The full feedback audit passed all 35 test evaluations and 340 recorded validation candidates. It independently recomputes metrics from predictions, reconstructs splits, checks training-only MNF pairs and spatial-support separation, verifies validation-based choices, and matches source/data/runtime fingerprints. The 0.95 sweep point also agrees with the historical validation scores.
+- Fixed MNF-20 test macro-F1 on buffered blocks is 91.67 +/- 2.32%; adding spatial statistics gives 94.45 +/- 2.85%. The within-seed improvement is 2.78 +/- 1.29 percentage points. Validation-selected threshold/spatial SVM reaches 91.46 +/- 2.17%. The historical fixed-0.95 FRSS-SVM random/block comparison drops 5.24 points; changed locations and class composition prevent interpreting this as the causal effect of overlap alone.
+- Generated an eight-page single-column IEEE-style PDF and a six-slide feedback PowerPoint. Every page and slide was rendered and visually inspected. A missing mathematical glyph was replaced with readable text. PowerPoint package, geometry, font, native-chart ownership and embedded-workbook checks passed; four charts remain editable. Native Microsoft PowerPoint opening was not tested. Historical report/deck copies are retained under `report/archive`.
+- Deliverables are `output/pdf/final_report.pdf`, `output/slides/feedback_revisions.pptx` and `Final_Demo.ipynb`. The packaging script creates `submission/Complete_Submission.zip` with these files, both dataset MAT files, source, configurations and evidence; it checks ZIP integrity and writes SHA-256 checksums. The notebook is the validated submission entry point; MATLAB execution was not reverified.
+- No plagiarism/AI-detector service was run. No score is guaranteed. Citations and an honest AI-assistance disclosure are included in the report; author review and checking the contribution allocation remain necessary. Nothing was uploaded to the course portal, committed or pushed to GitHub.
+
+The dated entries below are historical records. Their old deadlines, execution restrictions and pending-work statements do not describe this authorized final-deliverable update.
+
+---
+
 # Implementation log and project status
 
 ## Documentation update — 5 November 2026

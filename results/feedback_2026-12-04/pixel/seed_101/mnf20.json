@@ -1,0 +1,142 @@
+{
+  "protocol": "pixel",
+  "seed": 101,
+  "method": "mnf20",
+  "accuracy": 0.9827260282902027,
+  "macro_f1": 0.9654339663247625,
+  "confusion_matrix": [
+    [
+      5147,
+      0,
+      0,
+      12,
+      0,
+      0,
+      0,
+      1,
+      17
+    ],
+    [
+      0,
+      1223,
+      2,
+      10,
+      9,
+      0,
+      0,
+      12,
+      0
+    ],
+    [
+      0,
+      1,
+      451,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      52,
+      192,
+      19,
+      9093,
+      74,
+      0,
+      0,
+      21,
+      31
+    ],
+    [
+      0,
+      9,
+      0,
+      6,
+      604,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      1776,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      10038,
+      13,
+      7
+    ],
+    [
+      2,
+      8,
+      0,
+      2,
+      1,
+      0,
+      0,
+      1048,
+      8
+    ],
+    [
+      3,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      6,
+      772
+    ]
+  ],
+  "test_count": 30682,
+  "validation_macro_f1": 0.9674676736673005,
+  "selected_parameters": {
+    "C": 10.0,
+    "gamma": "scale"
+  },
+  "feature_count": 20,
+  "split_digest": "d61f8ba956ca138de35cbb828f81e5bf3db4dc2eba9f0330b77070b06eaf9eb5",
+  "candidates": [
+    {
+      "C": 1.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9601833778169566,
+      "fit_and_validation_seconds": 15.512051299999712
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9439351877218901,
+      "fit_and_validation_seconds": 19.789421100000254
+    },
+    {
+      "C": 10.0,
+      "gamma": "scale",
+      "validation_macro_f1": 0.9674676736673005,
+      "fit_and_validation_seconds": 13.53458670000009
+    },
+    {
+      "C": 10.0,
+      "gamma": 0.01,
+      "validation_macro_f1": 0.9633195125364316,
+      "fit_and_validation_seconds": 8.446283499999936
+    }
+  ]
+}

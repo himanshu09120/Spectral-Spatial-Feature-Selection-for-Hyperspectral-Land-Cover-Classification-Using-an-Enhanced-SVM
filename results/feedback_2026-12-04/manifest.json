@@ -1,0 +1,148 @@
+{
+  "config": {
+    "dataset": {
+      "cube_path": "data/raw/WHU_Hi_LongKou.mat",
+      "labels_path": "data/raw/WHU_Hi_LongKou_gt.mat",
+      "cube_key": null,
+      "labels_key": null,
+      "cube_axes": null,
+      "expected_shape": [
+        550,
+        400,
+        270
+      ],
+      "require_all_classes": true
+    },
+    "output_dir": "results/spatial_block_2026-11-05",
+    "seeds": [
+      7,
+      19,
+      42,
+      73,
+      101
+    ],
+    "split": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "protocols": [
+      "spatial_block"
+    ],
+    "spatial_block": {
+      "block_size": 40,
+      "buffer": 2,
+      "max_assignment_attempts": 1000,
+      "min_class_pixels": 20
+    },
+    "train_cap_per_class": 1000,
+    "band_counts": [
+      15,
+      30,
+      45,
+      60
+    ],
+    "component_counts": [
+      20,
+      50
+    ],
+    "correlation_threshold": 0.95,
+    "spatial_window": 3,
+    "mnf": {
+      "regularization": 0.001,
+      "max_noise_pairs": 20000,
+      "min_noise_pairs": 300
+    },
+    "svm": {
+      "C": [
+        1.0,
+        10.0
+      ],
+      "gamma": [
+        "scale",
+        0.01
+      ],
+      "cache_size_mb": 256,
+      "linear": false
+    },
+    "random_forest": {
+      "n_estimators": [
+        100,
+        200
+      ],
+      "max_depth": 24,
+      "min_samples_leaf": 2
+    },
+    "execution": {
+      "allow_training": false,
+      "threads": 1,
+      "prediction_workers": 4,
+      "prediction_batch_size": 4096,
+      "save_models": true,
+      "resume": true,
+      "map_seeds": [
+        7
+      ],
+      "figure_dpi": 300
+    }
+  },
+  "plan": {
+    "seeds": [
+      7,
+      19,
+      42,
+      73,
+      101
+    ],
+    "thresholds": [
+      0.8,
+      0.9,
+      0.95,
+      0.98,
+      0.99,
+      0.995
+    ],
+    "sweep_protocol": "spatial_block",
+    "mnf_protocols": [
+      "pixel",
+      "spatial_block"
+    ],
+    "svm_C": [
+      1.0,
+      10.0
+    ],
+    "svm_gamma": [
+      "scale",
+      0.01
+    ],
+    "row_train_fraction": 0.7,
+    "row_validation_block_fraction": 0.15,
+    "output_dir": "results/feedback_2026-12-04"
+  },
+  "sources": {
+    "src\\__init__.py": "856b0d0325451d43c3e55b2c077ba33b1c070f9b2dc1815be36fb0cd38f81202",
+    "src\\classifiers.py": "8e7c899cfd85783ce2d2925a01e01ba4eded77c6973d99436ac9edd5496c41db",
+    "src\\data_loader.py": "b47cc01726ada9c45f35b26f65a8ebc824275c29416548a423bf3f79bd711508",
+    "src\\dimensionality_reduction.py": "ad10b40ac5de70cae562dd48a791c3a2d040459813a761b0c80a8889ad57c769",
+    "src\\evaluation.py": "d500a984508be6ba1c544e8a7cae06cd9edb4b51ff7b72a8d3b7b6515ea6c550",
+    "src\\experiment.py": "86da49476e76295f67afcab4110e4c984bb82376c786388355e6088314c3024c",
+    "src\\feature_selection.py": "019a4e71cc89fe3b6e19b13ccf0694a37a667b06479726d724f2406a8e40d0be",
+    "src\\feedback.py": "990c68f6bbd218cbffbeb1610f6cc1f204bb4b767577551d83564b4f0f0ec3d3",
+    "src\\main.py": "fa1022c9ca820b4aeb05f714886c9cabfe554be914c384955b1468c46f57188a",
+    "src\\preprocessing.py": "9996799f8027cf64ebe6cdbc39ad2ccc724bae4de434c9957e863e8cdb27f878",
+    "src\\reporting.py": "e4ffab80bdaea01377bbe160ef44e47a4bcf7eee305dfcdf383d7d9d96e21741",
+    "src\\spatial_features.py": "6e3f8cfb9a9c08d283e553201bd450ab20f821a0cf311ea09b027ab3706d1ecf",
+    "src\\visualization.py": "390f59c7f04507f58f8d17f782397bf65957138cb72923cd50530add960f8cda"
+  },
+  "data_sha256": {
+    "WHU_Hi_LongKou.mat": "4ef90f2222128245b8fc5c9c6003dfc37f43569991190eb32fcc8a3753430634",
+    "WHU_Hi_LongKou_gt.mat": "b5a3634dc31a907ea6e60192ad7cd2b7946453ec57526ea7724941d8c1078178"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "sklearn": "1.6.1"
+  },
+  "fingerprint": "c7deef09222ceaaf7f188061e2305480b4104ed21164e312ed7d3d20ae701193"
+}
